@@ -21,9 +21,11 @@ function headerV2() {
       <a href="/warsztaty/"${navCurrent('/warsztaty')}>${tr('Warsztaty', 'Workshops')}</a>
       <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a>
     </nav>
-    <a class="button nav-events" href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}${downArrow}</a>
     <button class="language" data-language aria-label="${tr('Zmień język na angielski', 'Switch language to Polish')}">${lang === 'pl' ? 'PL / EN' : 'EN / PL'}</button>
-    <button class="button light nav-cta" data-book="session">${tr('Umów sesję', 'Book a session')}</button>
+    <div class="nav-actions">
+      <button class="button light nav-cta" data-book="session">${tr('Umów sesję', 'Book a session')}</button>
+      <a class="button nav-events" href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}${downArrow}</a>
+    </div>
     <button class="menu-toggle" aria-label="${tr('Otwórz menu', 'Open menu')}" aria-expanded="false">${menuIcon}</button>
   </header>
   <nav class="mobile-nav" aria-label="${tr('Menu mobilne', 'Mobile menu')}">
