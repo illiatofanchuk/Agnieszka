@@ -8,8 +8,6 @@ const isHomePath = () => location.pathname === '/' || location.pathname === '/in
 const homeHref = id => (isHomePath() ? '' : '/') + '#' + id;
 const navCurrent = path => location.pathname.startsWith(path) ? ' aria-current="page"' : '';
 
-const downArrow = '<svg class="down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 4v15M5 13l7 7 7-7"/></svg>';
-
 function headerV2() {
   return `<a class="skip" href="#main">${tr('Przejdź do treści', 'Skip to content')}</a>
   <header class="site-header v2-header">
@@ -24,7 +22,7 @@ function headerV2() {
     <button class="language" data-language aria-label="${tr('Zmień język na angielski', 'Switch language to Polish')}">${lang === 'pl' ? 'PL / EN' : 'EN / PL'}</button>
     <div class="nav-actions">
       <button class="button light nav-cta" data-book="session">${tr('Umów sesję', 'Book a session')}</button>
-      <a class="button nav-events" href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}${downArrow}</a>
+      <a class="button nav-events" href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a>
     </div>
     <button class="menu-toggle" aria-label="${tr('Otwórz menu', 'Open menu')}" aria-expanded="false">${menuIcon}</button>
   </header>
@@ -108,7 +106,7 @@ function homeHeroV2() {
     </div>
     <div class="v2-hero-intro">
       <p>${tr('Przestrzeń, <br>w której <br class="hb-br">możesz <br>być sobą', 'A space <br>where you <br class="hb-br">can <br>be yourself')}</p></div>
-    <div class="v2-hero-action"><p>${tr('Spotkajmy się <br>w indywidualnej <br class="hb-br">pracy <br>z emocjami i ciałem', 'Let\'s meet <br>for a 1:1 session <br class="hb-br">focused on <br>your emotions and body')}</p><button type="button" class="button light hb-cta" data-book="session"><img class="hb-cta-icon" src="/assets/v2/icons/button-mark.svg" alt="" width="20" height="20">${tr('Umów sesję', 'Book a session')}</button></div>  </section>`;
+    <div class="v2-hero-action"><p>${tr('Spotkajmy się <br>w indywidualnej <br class="hb-br">pracy <br>z emocjami i ciałem', 'Let\'s meet <br>for a 1:1 session <br class="hb-br">focused on <br>your emotions and body')}</p><div class="hb-actions"><button type="button" class="button light hb-cta" data-book="session"><img class="hb-cta-icon" src="/assets/v2/icons/button-mark.svg" alt="" width="20" height="20">${tr('Umów sesję', 'Book a session')}</button><a class="button hb-events" href="#najblizsze" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a></div></div>  </section>`;
 }
 
 // Three paragraphs, the copy split only at sentence boundaries: the first is the statement, the other two support it.
@@ -339,12 +337,17 @@ document.addEventListener('click', e => {
   const strip = Object.assign(document.createElement('div'), { className: 'chrome-tint' });
   strip.setAttribute('aria-hidden', 'true');
   document.body.appendChild(strip);
-  let current = null, queued = false;
+  let current = null, queued = false, heroTopColour = '', heroBottomDoc = 0;
+  const measure = () => {
+    const v2 = document.body.classList.contains('version-two');
+    const hero = v2 && document.querySelector('[data-top]');
+    heroTopColour = hero ? hero.dataset.top : '';
+    heroBottomDoc = hero ? hero.getBoundingClientRect().bottom + scrollY : 0;
+  };
   const sync = () => {
     queued = false;
     const v2 = document.body.classList.contains('version-two');
-    const hero = v2 && document.querySelector('[data-top]');
-    const top = hero && hero.getBoundingClientRect().bottom > 1 ? hero.dataset.top : '';
+    const top = v2 && heroTopColour && scrollY < heroBottomDoc - 1 ? heroTopColour : '';
     const colour = top || (v2 ? PAPER.v2 : PAPER.v1);
     if (colour === current) return;
     current = colour;
@@ -355,13 +358,14 @@ document.addEventListener('click', e => {
     document.documentElement.style.backgroundColor = top;
     document.body.style.backgroundColor = top;
   };
+  const refresh = () => { measure(); sync(); };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(sync); } };
   const app = document.getElementById('app');
   // The first sync waits for the first render: before it the body has no version class and the static colour must stay.
-  if (app) new MutationObserver(sync).observe(app, { childList: true });
+  if (app) new MutationObserver(refresh).observe(app, { childList: true });
   addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
-  addEventListener('pageshow', () => { if (app && app.firstChild) sync(); });
+  addEventListener('resize', () => { measure(); queue(); });
+  addEventListener('pageshow', () => { if (app && app.firstChild) refresh(); });
 })();
 
 // 17.11.2026: phone hero B — keeps the cut-out clear of the text on every phone. The photo is scaled by the hero's height
@@ -388,7 +392,7 @@ document.addEventListener('click', e => {
       const pr = p.getBoundingClientRect(), range = document.createRange();
       range.selectNodeContents(p);
       const x0 = box.offsetLeft + p.offsetLeft, y0 = box.offsetTop + p.offsetTop;
-      const cta = box.querySelector('.hb-cta');
+      const cta = box.querySelector('.hb-actions') || box.querySelector('.hb-cta');
       const rects = [...range.getClientRects()];
       if (cta && cta.offsetParent) { const cr = cta.getBoundingClientRect(); rects.push({ top: cr.top, bottom: cr.bottom, right: cr.right, width: cr.width }); }
       for (const r of rects) {
@@ -497,74 +501,96 @@ document.addEventListener('click', e => {
 // top the header gets a frosted light bar behind it (class is-stuck) so the white logo and links stay readable over light sections; over the hero
 // it stays transparent as before. The shop's product page keeps its plain static header.
 (function headerOnScroll() {
-  let offset = 0, lastY = null, queued = false, hideBy = 0;
-  const measure = h => {
-    const was = h.style.translate;
-    h.style.translate = '';
-    hideBy = Math.ceil(h.getBoundingClientRect().bottom) + 14;   // the header's bottom edge plus room for the bar around it
-    if (was) h.style.translate = was;
+  let offset = 0, lastY = null, queued = false, hideBy = 0, maxScroll = 0, headerEl = null, stuck = false;
+  const measure = () => {
+    headerEl = document.querySelector('.version-two:not(.product-view) .v2-header');
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    if (!headerEl) { hideBy = 0; return; }
+    const was = headerEl.style.transform;
+    headerEl.style.transform = '';
+    hideBy = Math.ceil(headerEl.getBoundingClientRect().bottom) + 14;   // the header's bottom edge plus room for the bar around it
+    if (was) headerEl.style.transform = was;
   };
   const update = () => {
     queued = false;
-    const h = document.querySelector('.version-two:not(.product-view) .v2-header');
-    if (!h) { lastY = null; return; }
-    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    const y = Math.min(Math.max(scrollY, 0), max);          // ignore rubber-band overscroll at both ends
+    if (!headerEl || !headerEl.isConnected) { measure(); if (!headerEl) { lastY = null; return; } }
+    const y = Math.min(Math.max(scrollY, 0), maxScroll);          // ignore rubber-band overscroll at both ends
     if (lastY === null) lastY = y;
     const open = !!document.querySelector('.mobile-nav.open');
-    if (!hideBy) measure(h);
-    offset = open || y <= 0 ? 0 : Math.min(hideBy, Math.max(0, offset + (y - lastY)));
+    if (!hideBy) measure();
+    const nextOffset = open || y <= 0 ? 0 : Math.min(hideBy, Math.max(0, offset + (y - lastY)));
     lastY = y;
-    h.style.translate = offset ? `0 ${(-offset).toFixed(1)}px` : '';
-    h.classList.toggle('is-stuck', y > 24);
+    if (nextOffset !== offset) {
+      offset = nextOffset;
+      headerEl.style.transform = offset ? `translate3d(0, ${(-offset).toFixed(1)}px, 0)` : '';
+    }
+    const nextStuck = y > 24;
+    if (nextStuck !== stuck) { stuck = nextStuck; headerEl.classList.toggle('is-stuck', stuck); }
   };
   let settle = 0;
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   // a last pass shortly after the scrolling stops, so the header can never be left half-hidden at the very top by a missed frame
   addEventListener('scroll', () => { queue(); clearTimeout(settle); settle = setTimeout(update, 140); }, { passive: true });
-  addEventListener('resize', () => { hideBy = 0; queue(); });
+  addEventListener('resize', () => { hideBy = 0; measure(); queue(); });
   addEventListener('click', e => { if (e.target.closest && e.target.closest('.menu-toggle')) queue(); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight); }).observe(document.documentElement);
   new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: false });
   const app = document.getElementById('app');
-  if (app) new MutationObserver(() => { hideBy = 0; queue(); }).observe(app, { childList: true });
-  addEventListener('DOMContentLoaded', queue);
+  if (app) new MutationObserver(() => { hideBy = 0; headerEl = null; stuck = false; queue(); }).observe(app, { childList: true });
+  addEventListener('DOMContentLoaded', () => { measure(); queue(); });
+  measure();
   queue();
 })();
 
 (function heroParallax() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const wide = matchMedia('(min-width: 601px)');
-  // Negative factors drift upward faster than the page. The texts use the `translate` property so it
-  // composes with their entrance `transform` instead of fighting it. The fourth value is the phone factor
-  // (14.11.2026: the two texts now sit on the phone photo too): the intro behind her drifts gently,
-  // the box in front of her drifts twice as fast, so the two read as separate depth layers.
-  const layers = [
-    ['.v2-hero-rear', 0.2, 'transform'],
-    ['.v2-hero h1', -0.12, 'translate'],
-    ['.v2-hero-intro', -0.06, 'translate', -0.08],
-    ['.v2-hero-action', -0.06, 'translate', -0.16]
+  // All parallax layers use GPU-composited translate3d transforms with cached hero geometry so iOS Safari does zero layout work on scroll.
+  const specs = [
+    ['.v2-hero-rear', 0.2],
+    ['.v2-hero h1', -0.12],
+    ['.v2-hero-intro', -0.06, -0.08],
+    ['.v2-hero-action', -0.06, -0.08, -0.16]
   ];
-  let queued = false;
+  let hero = null, heroTop = 0, heroH = 0, nodes = [], queued = false, heroB = false;
+  const measure = () => {
+    hero = document.querySelector('.version-two .v2-hero');
+    heroB = document.documentElement.classList.contains('hero-b');
+    if (!hero) { nodes = []; return; }
+    const rect = hero.getBoundingClientRect();
+    heroTop = rect.top + scrollY;
+    heroH = hero.offsetHeight;
+    nodes = specs.map(([sel, k, kPhoneB = k, kPhoneA = kPhoneB]) => ({
+      el: hero.querySelector(sel),
+      k,
+      kPhoneB,
+      kPhoneA,
+      last: null
+    })).filter(n => n.el);
+  };
   const update = () => {
     queued = false;
-    const hero = document.querySelector('.version-two .v2-hero');
-    if (!hero) return;
-    const y = Math.max(0, -hero.getBoundingClientRect().top);
-    if (y > hero.offsetHeight) return;
-    for (const [sel, k, prop, kPhone = k] of layers) {
-      const el = hero.querySelector(sel);
-      if (!el) continue;
-      // Hero B stacks the two texts as one header block, so on phones they drift together.
-      const phoneK = sel === '.v2-hero-action' && document.documentElement.classList.contains('hero-b') ? -0.08 : kPhone;
-      const off = reduce.matches ? 0 : y * (wide.matches ? k : phoneK);
-      el.style[prop] = !off ? '' : prop === 'transform' ? `translate3d(0, ${off.toFixed(1)}px, 0)` : `0 ${off.toFixed(1)}px`;
+    if (!hero || !hero.isConnected) { measure(); if (!hero) return; }
+    const y = Math.max(0, scrollY - heroTop);
+    if (y > heroH) return;
+    const isWide = wide.matches, offMode = reduce.matches;
+    for (const item of nodes) {
+      const k = isWide ? item.k : (heroB ? item.kPhoneB : item.kPhoneA);
+      const off = offMode ? 0 : Math.round(y * k * 10) / 10;
+      if (item.last === off) continue;
+      item.last = off;
+      item.el.style.transform = off ? `translate3d(0, ${off}px, 0)` : '';
     }
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  const app = document.getElementById('app');
+  if (app) new MutationObserver(() => { measure(); queue(); }).observe(app, { childList: true });
   addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
+  addEventListener('resize', () => { measure(); queue(); });
   reduce.addEventListener?.('change', queue);
-  wide.addEventListener?.('change', queue);
+  wide.addEventListener?.('change', () => { measure(); queue(); });
+  addEventListener('DOMContentLoaded', () => { measure(); queue(); });
+  measure();
 })();
 
 // 24.11.2026: parallax in the Warsztaty hero, the same depth logic as the home hero. The photo drifts slower than the page (it moves down by
@@ -742,6 +768,10 @@ void main(){
   // so quick scrolling never makes words pop.
   const SOFT = 7, TAU = 130;   // TAU: ms for the progress to cover about 63% of the gap to the scroll position (frame-rate independent)
   let lastT = null;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(list => list.forEach(en => {
+    const it = [...items].find(x => x.el === en.target);
+    if (it) { it.inView = en.isIntersecting; if (en.isIntersecting) request(); }
+  }), { rootMargin: '250px 0px' }) : null;
   function update(now) {
     ticking = false;
     const dt = lastT === null ? 16 : Math.min(400, now - lastT);
@@ -751,6 +781,7 @@ void main(){
     let moving = false;
     items.forEach(it => {
       if (!it.el.isConnected) { items.delete(it); return; }
+      if (io && !it.inView && it.drawn !== undefined) return;
       const top = it.el.getBoundingClientRect().top;
       const docTop = top + scrollY;
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
@@ -761,6 +792,8 @@ void main(){
       const diff = target - it.cur;
       it.cur = Math.abs(diff) < 0.0008 ? target : it.cur + diff * chase;
       if (it.cur !== target) moving = true;
+      if (it.drawn === it.cur) return;
+      it.drawn = it.cur;
       const n = it.words.length, head = it.cur * (n + SOFT);
       it.words.forEach((w, i) => { const o = clamp((head - i) / SOFT); w.style.setProperty('--o', (o * o * (3 - 2 * o)).toFixed(3)); });
     });
@@ -790,7 +823,9 @@ void main(){
     });
     el.textContent = '';
     el.appendChild(frag);
-    items.add({ el, words });
+    const item = { el, words, inView: !io };
+    items.add(item);
+    if (io) io.observe(el);
     request();
   }
   const scan = () => document.querySelectorAll('[data-magic]:not([data-magic="ready"])').forEach(prepare);
