@@ -220,7 +220,7 @@ html:has(body.version-two){background:#faf7f2}
    "Bliskość" = 3.3725em, "Within myself" = 5.456em. 1px = the logo's own left bearing. */
 .v2-hero{container-type:inline-size}
 .version-two .v2-hero h1{font-size:calc((100cqw - 9.4vw - 1px) * .29652)}
-html[lang=en] .version-two .v2-hero h1{font-size:calc((100cqw - 9.4vw - 1px) * .1815);margin-left:-.02em}
+html[lang=en] .version-two .v2-hero h1{font-size:calc((100cqw - 9.4vw - 1px) * .1755);margin-left:-.02em}
 @media(max-width:600px){
   .version-two .v2-hero h1{font-size:calc((100cqw - 41px) * .29652)}
   html[lang=en] .version-two .v2-hero h1{font-size:calc((100cqw - 40px) * .17);margin-left:-.03em}
@@ -241,12 +241,14 @@ html[lang=en] .version-two .v2-hero h1{font-size:calc((100cqw - 9.4vw - 1px) * .
    --hero-word is the spanning word size; the texts keep 56.5% but drop lower if the word would reach them on short, wide screens
    (word baseline ≈ .9em below its top, plus a 40px gap). */
 .version-two .v2-hero{aspect-ratio:auto;height:100vh;height:100svh;--hero-word:calc((100cqw - 9.4vw - 1px) * .29652);--hero-word-top:10.2%}
-html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .1815);--hero-word-top:15.5%}
+html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .1755);--hero-word-top:15.5%}
 .version-two .v2-hero h1{font-size:var(--hero-word)}
 @media(min-width:601px){
   /* 13.11.2026: texts follow the word. 56.5% is the tuned desktop spot; they never sit closer than 40px below the word's baseline
      and never further than 8vw below it, so on smaller / taller screens (tablets, narrow desktops) they stay close to the H1. */
   .version-two .v2-hero h1{top:var(--hero-word-top)}
+  .version-two .v2-hero-intro{left:4.7vw}
+  .version-two .v2-hero-action{right:4.7vw}
   .version-two .v2-hero-intro,.version-two .v2-hero-action{top:clamp(calc(var(--hero-word-top) + var(--hero-word) * .9 + 40px), 56.5%, calc(var(--hero-word-top) + var(--hero-word) * .9 + 8vw))}
 }
 /* Phone: photo takes whatever height the two texts leave, so photo + texts = one screen. */
