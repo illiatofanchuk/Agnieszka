@@ -11,9 +11,9 @@ const navCurrent = path => location.pathname.startsWith(path) ? ' aria-current="
 function headerV2() {
   return `<a class="skip" href="#main">${tr('Przejdź do treści', 'Skip to content')}</a>
   <header class="site-header v2-header">
-    <a class="brand" href="/">Agnieszka Faherpataky</a>
+    <a class="brand" href="/">Agnieszka Feherpataky</a>
     <nav class="nav-links" aria-label="${tr('Menu główne', 'Main menu')}">
-      <a href="${homeHref('o-mnie')}">${tr('O mnie', 'About me')}</a>
+      <a href="/o-mnie/"${navCurrent('/o-mnie')}>${tr('O mnie', 'About me')}</a>
       <a href="${homeHref('sesje')}">${tr('Sesje 1:1', '1:1 sessions')}</a>
       <a href="${homeHref('joga')}">${tr('Studio Jogi', 'Studio Jogi')}</a>
       <a href="/warsztaty/"${navCurrent('/warsztaty')}>${tr('Warsztaty', 'Workshops')}</a>
@@ -27,7 +27,7 @@ function headerV2() {
     <button class="menu-toggle" aria-label="${tr('Otwórz menu', 'Open menu')}" aria-expanded="false">${menuIcon}</button>
   </header>
   <nav class="mobile-nav" aria-label="${tr('Menu mobilne', 'Mobile menu')}">
-    <a href="${homeHref('o-mnie')}">${tr('O mnie', 'About me')}</a><a href="${homeHref('sesje')}">${tr('Sesje 1:1', '1:1 sessions')}</a>
+    <a href="/o-mnie/"${navCurrent('/o-mnie')}>${tr('O mnie', 'About me')}</a><a href="${homeHref('sesje')}">${tr('Sesje 1:1', '1:1 sessions')}</a>
     <a href="${homeHref('joga')}">${tr('Studio Jogi', 'Studio Jogi')}</a><a href="/warsztaty/"${navCurrent('/warsztaty')}>${tr('Warsztaty', 'Workshops')}</a>
     <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a><a href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a>
     <button class="button" data-book="session">${tr('Umów sesję', 'Book a session')}</button>
@@ -151,10 +151,27 @@ function v2About() {
     <div class="v2-bento">
       <div class="v2-bento-tile v2-bento-title"><h2>${tr('Bliżej siebie.<br>Bliżej życia.', 'Closer to yourself.<br>Closer to life.')}</h2><p>${tr('Sesje 1:1, joga, medytacja i warsztaty. W jednym miejscu, w Twoim tempie.', '1:1 sessions, yoga, meditation and workshops. In one place, at your pace.')}</p></div>
       <figure class="v2-bento-tile v2-bento-portrait">${aboutPortrait()}</figure>
-      <div class="v2-bento-tile v2-bento-intro"><div class="v2-bento-intro-head"><p class="v2-bento-lead">${tr('Jestem Agnieszka.', 'I\'m Agnieszka.')}</p><img class="v2-bento-intro-mark" src="/assets/v2/icons/intro-mark.svg" alt="" width="57" height="64" loading="lazy"></div>${aboutIntro().map((t, i) => `<p${i ? '' : ' class="v2-bento-statement"'}>${t}</p>`).join('')}</div>
+      <div class="v2-bento-tile v2-bento-intro"><div class="v2-bento-intro-head"><p class="v2-bento-lead">${tr('Jestem Agnieszka.', 'I\'m Agnieszka.')}</p><img class="v2-bento-intro-mark" src="/assets/v2/icons/intro-mark.svg" alt="" width="57" height="64" loading="lazy"></div>${aboutIntro().map((t, i) => `<p${i ? '' : ' class="v2-bento-statement"'}>${t}</p>`).join('')}<a class="text-link v2-bento-more" href="/o-mnie/">${tr('Autentyczna droga i kwalifikacje', 'Authentic path & qualifications')}${arrow}</a></div>
       ${aboutGallery()}
       <div class="v2-bento-tile v2-bento-words"><span class="v2-bento-flower" aria-hidden="true"><img src="/assets/v2/ornaments/botanical-flower.svg" alt="" width="1059" height="1054" loading="lazy"></span><p>${tr('Ciało<i>.</i><br>Emocje<i>.</i><br>Uważność<i>.</i>', 'Body<i>.</i><br>Emotions<i>.</i><br>Mindfulness<i>.</i>')}</p></div>
       <div class="v2-bento-tile v2-bento-practices"><h3>${tr('Jak możemy pracować', 'How we can work together')}</h3>${aboutPractices()}</div>
+    </div>
+  </section>`;
+}
+
+function aboutPage() {
+  return `<section class="container v2-about-page" aria-labelledby="about-title">
+    <figure class="v2-about-page-media">${aboutPortrait('v2-about-page-photo', 'eager')}</figure>
+    <div class="v2-about-page-body">
+      <h1 id="about-title">Agnieszka Feherpataky</h1>
+      <p class="v2-about-page-lead">${tr('Pomagam Ci lepiej zrozumieć źródło własnych emocji, usłyszeć potrzeby i poczuć sygnały płynące z Twojego ciała.', 'I help you better understand the source of your emotions, hear your needs, and feel the signals coming from your body.')}</p>
+      <div class="v2-about-page-copy">
+        <p>${tr('Prowadzę w uzdrawianiu podświadomości. Wspieram Cię w pełni, łącząc naukę i świadomość jako Terapeutka Brainspotting, Nauczycielka Jogi, Medytacji i Ajurwedy.', 'I guide you in healing the subconscious. I support you wholeheartedly, bridging science and consciousness as a Brainspotting Therapist and a Teacher of Yoga, Meditation and Ayurveda.')}</p>
+        <p class="v2-about-page-closing">${tr('Jestem kobietą miękkiej mocy — praktykuję spójność, w pełni żywa.', 'I am a woman of soft strength — practising coherence, fully alive.')}</p>
+      </div>
+      <div class="v2-about-page-actions">
+        <button type="button" class="button" data-book="session">${tr('Umów sesję 1:1', 'Book a 1:1 session')}<span class="arrow">${arrow}</span></button>
+      </div>
     </div>
   </section>`;
 }
@@ -525,7 +542,7 @@ document.addEventListener('click', e => {
 (function headerOnScroll() {
   let offset = 0, lastY = null, queued = false, hideBy = 0, maxScroll = 0, headerEl = null, stuck = false;
   const measure = () => {
-    headerEl = document.querySelector('.version-two:not(.product-view) .v2-header');
+    headerEl = document.querySelector('.version-two:not(.product-view):not(.about-view) .v2-header');
     maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     if (!headerEl) { hideBy = 0; return; }
     const was = headerEl.style.transform;
