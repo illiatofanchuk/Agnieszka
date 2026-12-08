@@ -8,10 +8,12 @@ const isHomePath = () => location.pathname === '/' || location.pathname === '/in
 const homeHref = id => (isHomePath() ? '' : '/') + '#' + id;
 const navCurrent = path => location.pathname.startsWith(path) ? ' aria-current="page"' : '';
 
+const downArrow = '<svg class="down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 4v15M5 13l7 7 7-7"/></svg>';
+
 function headerV2() {
   return `<a class="skip" href="#main">${tr('Przejdź do treści', 'Skip to content')}</a>
   <header class="site-header v2-header">
-    <a class="brand" href="/">agnieszka clarity</a>
+    <a class="brand" href="/">Agnieszka Faherpataky</a>
     <nav class="nav-links" aria-label="${tr('Menu główne', 'Main menu')}">
       <a href="${homeHref('o-mnie')}">${tr('O mnie', 'About me')}</a>
       <a href="${homeHref('sesje')}">${tr('Sesje 1:1', '1:1 sessions')}</a>
@@ -19,6 +21,7 @@ function headerV2() {
       <a href="/warsztaty/"${navCurrent('/warsztaty')}>${tr('Warsztaty', 'Workshops')}</a>
       <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a>
     </nav>
+    <a class="button nav-events" href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}${downArrow}</a>
     <button class="language" data-language aria-label="${tr('Zmień język na angielski', 'Switch language to Polish')}">${lang === 'pl' ? 'PL / EN' : 'EN / PL'}</button>
     <button class="button light nav-cta" data-book="session">${tr('Umów sesję', 'Book a session')}</button>
     <button class="menu-toggle" aria-label="${tr('Otwórz menu', 'Open menu')}" aria-expanded="false">${menuIcon}</button>
@@ -26,7 +29,7 @@ function headerV2() {
   <nav class="mobile-nav" aria-label="${tr('Menu mobilne', 'Mobile menu')}">
     <a href="${homeHref('o-mnie')}">${tr('O mnie', 'About me')}</a><a href="${homeHref('sesje')}">${tr('Sesje 1:1', '1:1 sessions')}</a>
     <a href="${homeHref('joga')}">${tr('Studio Jogi', 'Studio Jogi')}</a><a href="/warsztaty/"${navCurrent('/warsztaty')}>${tr('Warsztaty', 'Workshops')}</a>
-    <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a><a href="${homeHref('najblizsze')}">${tr('Wydarzenia', 'Events')}</a>
+    <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a><a href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a>
     <button class="button" data-book="session">${tr('Umów sesję', 'Book a session')}</button>
   </nav>`;
 }
@@ -98,7 +101,7 @@ function homeHeroV2() {
       <img class="v2-hero-photo" src="/assets/v2/hero-meadow-empty.webp" width="1536" height="1024" fetchpriority="high" alt="${tr('Agnieszka w białym stroju podczas medytacji na słonecznej łące', 'Agnieszka in white, meditating in a sunlit meadow')}">
       <img class="v2-hero-layer v2-hero-rear" src="/assets/v2/meadow-transparent-layers/meadow-rear-transparent.png" width="1536" height="1024" fetchpriority="high" alt="" aria-hidden="true">
       <img class="v2-hero-layer v2-hero-front" src="/assets/v2/meadow-transparent-layers/meadow-foreground-transparent.png" width="1536" height="1024" alt="" aria-hidden="true">
-      <h1 id="hero-title">${textGenerate(tr('Bliskość', 'Closeness'))}</h1>
+      <h1 id="hero-title">${textGenerate(tr('Bliskość', 'Within myself'))}</h1>
       <img class="v2-hero-subject" src="/assets/v2/hero-subject-2.png" width="1536" height="1024" alt="" aria-hidden="true">
     </div>
     <div class="v2-hero-intro">
@@ -161,7 +164,7 @@ const sessionGallery = () => galleryHtml([
   ['/assets/v2/gallery/sesje-talk.jpg', 1800, 1200, 'talk', tr('Rozmowa podczas sesji w jasnym gabinecie', 'A conversation during a session in a bright room')],
   ['/assets/v2/gallery/sesje-healing-wide.jpg', 1800, 1200, 'healing-wide', tr('Praca z dłońmi przy głowie klienta, w tle misy dźwiękowe i kwiaty', 'Hands-on work at the client\'s head, with singing bowls and flowers nearby')],
   ['/assets/v2/gallery/sesje-bowl.jpg', 1800, 1200, 'bowl', tr('Misa dźwiękowa w dłoniach podczas sesji', 'A singing bowl in hands during a session')],
-  ['/assets/v2/gallery/sesje-chime.jpg', 1300, 1949, 'chime', tr('Dłoń trzymająca dzwonek koshi obok wazonu z kwiatami', 'A hand holding a koshi chime beside a vase of flowers')]
+  ['/assets/v2/gallery/warsztaty-goa-session.jpg', 1500, 1187, 'goa-session', tr('Rozmowa przy drewnianym stole w tropikalnym ogrodzie z użyciem wskaźnika Brainspotting', 'A 1:1 session at a wooden table in a tropical garden using a Brainspotting pointer')]
 ], 'v2-session-gallery', tr('Zdjęcia z sesji', 'Photos from sessions'));
 
 function v2Sessions() {
@@ -233,7 +236,6 @@ function v2Upcoming() {
 // 23.11.2026: the Warsztaty slider is the client's Goa shoot (SLK59081, SLK59346, SLK59383, "sample edit-2"), each cropped on the model to ~1.2:1
 // and saved at 1500 px wide, JPEG q80 (~210-510 KB, from 1-17 MB originals).
 const workshopGallery = () => galleryHtml([
-  ['/assets/v2/gallery/warsztaty-goa-session.jpg', 1500, 1187, 'goa-session', tr('Rozmowa przy drewnianym stole w tropikalnym ogrodzie', 'A conversation at a wooden table in a tropical garden')],
   ['/assets/v2/gallery/warsztaty-goa-meditation.jpg', 1500, 1250, 'goa-meditation', tr('Agnieszka medytuje na macie wśród drzew nad morzem', 'Agnieszka meditating on a mat among trees by the sea')],
   ['/assets/v2/gallery/warsztaty-goa-twirl.jpg', 1500, 1250, 'goa-twirl', tr('Agnieszka w białej sukience tańczy na plaży', 'Agnieszka in a white dress twirling on the beach')],
   ['/assets/v2/gallery/warsztaty-goa-warrior.jpg', 1500, 1251, 'goa-warrior', tr('Agnieszka w głębokim przysiadzie na plaży o zachodzie słońca', 'Agnieszka in a deep squat on the beach at sunset')]
@@ -941,4 +943,20 @@ void main(){
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   scan();
 })();
+
+// Smooth scroll for the prominent header Upcoming Events button when the section is on the current page.
+document.addEventListener('click', e => {
+  const link = e.target.closest('[data-scroll-events]');
+  if (!link) return;
+  const href = link.getAttribute('href') || '';
+  if (!href.startsWith('#')) return;
+  const target = document.getElementById(href.slice(1));
+  if (!target) return;
+  e.preventDefault();
+  document.querySelector('.mobile-nav')?.classList.remove('open');
+  document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  try { history.replaceState(null, '', href); } catch {}
+});
 

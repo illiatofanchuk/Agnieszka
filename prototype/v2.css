@@ -214,16 +214,16 @@ html:has(body.version-two){background:#faf7f2}
    -.07em cancels the left side bearing of the first capital in Manrope; +1px matches the logo's own bearing. */
 .version-two .v2-hero h1{left:calc(4.7vw + 1px);transform:none;margin-left:-.07em}
 @media(max-width:600px){.version-two .v2-hero h1{left:21px}}
-/* The English word ("Closeness") is wider than the Polish one: sized so it fits between the logo edge and the right content edge (the factor was measured: the text is 4.50 font-sizes wide, the Polish word 3.44). */
+/* The English phrase ("Within myself") is wider than "Bliskość": sized so it stays on one row from the logo edge to the right content edge (measured in Manrope 400 at -0.04em tracking: ~5.46em ink width). */
 /* 13.11.2026: the hero word spans from the logo's left edge to the right edge of the header button.
    Header runs from 4.7vw to (100% - 4.7vw); the multiplier is 1 / (word ink width in em) for Manrope 400 at -.04em tracking:
-   "Bliskość" = 3.3725em, "Близькість" = 4.6303em. 1px = the logo's own left bearing. */
+   "Bliskość" = 3.3725em, "Within myself" = 5.456em. 1px = the logo's own left bearing. */
 .v2-hero{container-type:inline-size}
 .version-two .v2-hero h1{font-size:calc((100cqw - 9.4vw - 1px) * .29652)}
-html[lang=en] .version-two .v2-hero h1{font-size:calc((100cqw - 9.4vw - 1px) * .2256)}
+html[lang=en] .version-two .v2-hero h1{font-size:calc((100cqw - 9.4vw - 1px) * .1815);margin-left:-.02em}
 @media(max-width:600px){
   .version-two .v2-hero h1{font-size:calc((100cqw - 41px) * .29652)}
-  html[lang=en] .version-two .v2-hero h1{font-size:calc((100cqw - 41px) * .2256)}
+  html[lang=en] .version-two .v2-hero h1{font-size:calc((100cqw - 41px) * .1815);margin-left:-.02em}
 }
 /* Hero always fills the page width: aspect-ratio + max-height used to shrink it to ~1737px on wide screens, leaving a blank strip on the right. */
 .v2-hero{width:100%;max-height:none} /* keeps the 960/619 composition at every width, so the spanning word never runs into the intro text */
@@ -241,7 +241,7 @@ html[lang=en] .version-two .v2-hero h1{font-size:calc((100cqw - 9.4vw - 1px) * .
    --hero-word is the spanning word size; the texts keep 56.5% but drop lower if the word would reach them on short, wide screens
    (word baseline ≈ .9em below its top, plus a 40px gap). */
 .version-two .v2-hero{aspect-ratio:auto;height:100vh;height:100svh;--hero-word:calc((100cqw - 9.4vw - 1px) * .29652)}
-html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .2256)}
+html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .1815)}
 .version-two .v2-hero h1{font-size:var(--hero-word)}
 @media(min-width:601px){
   /* 13.11.2026: texts follow the word. 56.5% is the tuned desktop spot; they never sit closer than 40px below the word's baseline
@@ -251,7 +251,7 @@ html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .2
 /* Phone: photo takes whatever height the two texts leave, so photo + texts = one screen. */
 @media(max-width:600px){
   .version-two .v2-hero{padding-top:0;grid-template-rows:minmax(0,1fr) auto auto;--hero-word:calc((100cqw - 41px) * .29652)}
-  html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 41px) * .2256)}
+  html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 41px) * .1815)}
   .version-two .v2-hero-scene{position:relative;inset:auto;height:auto;min-height:0}
 }
 /* 13.11.2026: hero entrance. "Bliskość" uses a CSS port of the TextGenerateEffect component (motion/react):
@@ -376,7 +376,7 @@ html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .2
 .v2-bento .v2-gallery-slide.is-active{opacity:1;scale:1}
 .v2-bento .v2-gallery-slide--hands{object-position:50% 40%}
 .v2-bento .v2-gallery-slide--session{object-position:68% 50%}
-.v2-gallery-pills{position:absolute;left:clamp(12px,1.2vw,18px);right:clamp(12px,1.2vw,18px);bottom:clamp(10px,1vw,14px);z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,.6vw,10px)}
+.v2-gallery-pills{position:absolute;left:clamp(12px,1.2vw,18px);right:clamp(12px,1.2vw,18px);bottom:clamp(10px,1vw,14px);z-index:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(6px,.6vw,10px)}
 .v2-gallery-pill{display:block;padding:8px 0;border:0;background:none;cursor:pointer}
 .v2-gallery-pill>span{display:block;height:8px;border-radius:999px;overflow:hidden;background:rgba(255,253,246,.42);transition:background .2s}
 .v2-gallery-pill:hover>span{background:rgba(255,253,246,.62)}
@@ -897,3 +897,39 @@ html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .2
 @media(max-width:600px){
   .chrome-tint{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:30;pointer-events:none;transition:background-color .35s ease}
 }
+
+/* Prominent "Najbliższe wydarzenia" header button across all devices + smooth-scroll target spacing */
+.v2-upcoming{scroll-margin-top:28px}
+.version-two .v2-header{gap:clamp(12px,1.5vw,24px)}
+.version-two .v2-header .brand{font-size:clamp(18px,1.8vw,28px)}
+.version-two .v2-header .nav-links{margin-left:auto;gap:clamp(14px,1.8vw,34px);font-size:clamp(12px,.95vw,15px)}
+.version-two .v2-header .nav-events{min-height:38px;padding:8px 18px;gap:10px;font-size:clamp(12px,.95vw,14px);white-space:nowrap;flex-shrink:0;text-shadow:none}
+.version-two .v2-header .nav-events .down{width:16px;height:16px;flex-shrink:0}
+.version-two .v2-header .nav-events:hover svg{transform:translateY(3px)}
+.version-two .v2-header .nav-cta{padding:8px 20px;font-size:clamp(12px,.95vw,14px)}
+.version-two .v2-header.is-stuck .nav-events:focus-visible{outline-color:var(--ink)}
+@media(max-width:1100px){
+  .version-two .v2-header .nav-events{margin-left:auto}
+  .version-two .v2-header .language{margin-left:0}
+}
+@media(min-width:601px) and (max-width:860px){
+  .version-two .v2-header,.version-two.inner-page .v2-header{gap:10px}
+  .version-two .v2-header .brand{font-size:clamp(16px,2.2vw,22px)}
+  .version-two .v2-header .nav-events,.version-two .v2-header .nav-cta{padding:8px 14px;font-size:12px;gap:8px;min-height:36px}
+  .version-two .v2-header .language{padding-left:8px;font-size:12px}
+}
+@media(max-width:600px){
+  .version-two .v2-header:not(.product-view),.version-two.inner-page:not(.product-view) .v2-header{top:14px;flex-wrap:wrap;row-gap:10px;column-gap:10px}
+  .version-two.product-view .v2-header{flex-wrap:wrap;row-gap:10px;column-gap:10px}
+  .version-two .v2-header .brand{order:1;min-height:36px;font-size:clamp(17px,4.6vw,20px)}
+  .version-two .v2-header .language{order:2;margin-left:auto;min-height:36px}
+  .version-two .v2-header .menu-toggle{order:3;width:36px;height:36px}
+  .version-two .v2-header .nav-events{order:4;flex:1 0 100%;margin-left:0;justify-content:space-between;min-height:40px;padding:9px 16px;font-size:13px}
+  .version-two:not(.product-view) .v2-header::before,.version-two:not(.product-view) .v2-header.is-stuck::before{border-radius:26px;inset:-8px -12px}
+  .version-two .mobile-nav.open{top:126px;max-height:calc(100dvh - 144px)}
+  .hero-b .version-two .v2-hero{--hb-word-top:112px}
+  .version-two .v2-hero h1{top:120px}
+  .hero-b .version-two .v2-hero h1{top:var(--hb-word-top)}
+  .v2-page-hero{padding-top:140px}
+}
+@media(prefers-reduced-motion:reduce){.version-two .v2-header .nav-events:hover svg{transform:none}}
