@@ -104,9 +104,17 @@ function homeHeroV2() {
       <h1 id="hero-title">${textGenerate(tr('Bliskość', 'Within myself'))}</h1>
       <img class="v2-hero-subject" src="/assets/v2/hero-subject-2.png" width="1536" height="1024" alt="" aria-hidden="true">
     </div>
-    <div class="v2-hero-intro">
-      <p>${tr('Przestrzeń, <br>w której <br class="hb-br">możesz <br>być sobą', 'A space <br>where you <br class="hb-br">can <br>be yourself')}</p></div>
-    <div class="v2-hero-action"><p>${tr('Spotkajmy się <br>w indywidualnej <br class="hb-br">pracy <br>z emocjami i ciałem', 'Let\'s meet <br>for a 1:1 session <br class="hb-br">focused on <br>your emotions and body')}</p><div class="hb-actions"><button type="button" class="button light hb-cta" data-book="session"><img class="hb-cta-icon" src="/assets/v2/icons/button-mark.svg" alt="" width="20" height="20">${tr('Umów sesję', 'Book a session')}</button><a class="button hb-events" href="#najblizsze" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a></div></div>  </section>`;
+    <div class="v2-hero-columns">
+      <div class="v2-hero-intro">
+        <p class="v2-hero-lead">${tr('Przestrzeń, w której jesteś sobą', 'A space where you are yourself')}</p>
+        <p class="v2-hero-sub">${tr('Dla tych, którzy czują powołanie, by zajrzeć głębiej', 'For those who feel called to look deeper')}</p>
+      </div>
+      <div class="v2-hero-action">
+        <p class="v2-hero-motto">${tr('Wolność opiera się na solidnych fundamentach', 'Freedom is built on solid foundations')}</p>
+        <p class="v2-hero-invite">${tr('Spotkajmy się w indywidualnej transformacji świadomości', 'Let\'s meet for an individual transformation of consciousness')}</p>
+        <div class="hb-actions"><button type="button" class="button light hb-cta" data-book="session"><img class="hb-cta-icon" src="/assets/v2/icons/button-mark.svg" alt="" width="20" height="20">${tr('Umów sesję', 'Book a session')}</button><a class="button hb-events" href="#najblizsze" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a></div>
+      </div>
+    </div>  </section>`;
 }
 
 // Three paragraphs, the copy split only at sentence boundaries: the first is the statement, the other two support it.
@@ -383,25 +391,39 @@ document.addEventListener('click', e => {
   const DRIFT = 0.05;      // the texts rise on scroll (parallax), so each line also clears the rows just above it
   // Tried in order: full-size text with the whole head on screen first, then smaller text, then letting the hair touch the edge.
   const STEPS = [[1, 0], [.96, 0], [.92, 0], [.88, 0], [.92, 1], [.88, 1], [.84, 1], [.8, 1]];
+  const offsetInHero = (el, hero) => {
+    let x = 0, y = 0;
+    for (let cur = el; cur && cur !== hero; cur = cur.offsetParent) { x += cur.offsetLeft; y += cur.offsetTop; }
+    return [x, y];
+  };
   const needed = (hero, H) => {
     let need = -Infinity;
     for (const sel of ['.v2-hero-intro', '.v2-hero-action']) {
-      const box = hero.querySelector(sel), p = box && box.querySelector('p:last-of-type');
-      if (!p) continue;
-      // Positions come from layout offsets plus rect differences, so the entrance and parallax transforms don't skew them.
-      const pr = p.getBoundingClientRect(), range = document.createRange();
-      range.selectNodeContents(p);
-      const x0 = box.offsetLeft + p.offsetLeft, y0 = box.offsetTop + p.offsetTop;
+      const box = hero.querySelector(sel);
+      if (!box || !box.offsetParent) continue;
+      for (const p of box.querySelectorAll('p')) {
+        // Positions come from layout offsets plus rect differences, so the entrance and parallax transforms don't skew them.
+        const pr = p.getBoundingClientRect(), range = document.createRange();
+        range.selectNodeContents(p);
+        const [x0, y0] = offsetInHero(p, hero);
+        for (const r of range.getClientRects()) {
+          if (r.width < 2) continue;
+          const a = Math.max(0, Math.floor(((y0 + r.top - pr.top) / H - DRIFT) * 100));
+          const b = Math.min(99, Math.floor((y0 + r.bottom - pr.top) / H * 100));
+          let left = 1;
+          for (let i = a; i <= b; i++) left = Math.min(left, HB_LEFT[i]);
+          if (left < 1) need = Math.max(need, x0 + r.right - pr.left + GAP + (0.5 - left) * 1.5 * H);
+        }
+      }
       const cta = box.querySelector('.hb-actions') || box.querySelector('.hb-cta');
-      const rects = [...range.getClientRects()];
-      if (cta && cta.offsetParent) { const cr = cta.getBoundingClientRect(); rects.push({ top: cr.top, bottom: cr.bottom, right: cr.right, width: cr.width }); }
-      for (const r of rects) {
-        if (r.width < 2) continue;
-        const a = Math.max(0, Math.floor(((y0 + r.top - pr.top) / H - DRIFT) * 100));
-        const b = Math.min(99, Math.floor((y0 + r.bottom - pr.top) / H * 100));
+      if (cta && cta.offsetParent) {
+        const cr = cta.getBoundingClientRect();
+        const [cx0, cy0] = offsetInHero(cta, hero);
+        const a = Math.max(0, Math.floor((cy0 / H - DRIFT) * 100));
+        const b = Math.min(99, Math.floor((cy0 + cr.height) / H * 100));
         let left = 1;
         for (let i = a; i <= b; i++) left = Math.min(left, HB_LEFT[i]);
-        if (left < 1) need = Math.max(need, x0 + r.right - pr.left + GAP + (0.5 - left) * 1.5 * H);
+        if (left < 1) need = Math.max(need, cx0 + cr.width + GAP + (0.5 - left) * 1.5 * H);
       }
     }
     return need;

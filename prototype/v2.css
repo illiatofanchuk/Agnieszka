@@ -26,11 +26,16 @@
 .v2-hero-photo,.v2-hero-subject{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .v2-hero-photo{z-index:0}.v2-hero-subject{z-index:2;pointer-events:none}
 .v2-hero h1{position:absolute;top:10.2%;left:50%;transform:translateX(-50%);font-size:clamp(120px,25vw,420px);font-weight:400;line-height:1;letter-spacing:-.04em;white-space:nowrap;z-index:1}
-.v2-hero-intro{position:absolute;left:5.9%;top:49%;max-width:31%;text-shadow:0 1px 10px rgba(26,33,16,.35)}
+.v2-hero-columns{display:contents}
+.v2-hero-intro{position:absolute;left:5.9%;top:49%;max-width:34%;text-shadow:0 1px 10px rgba(20,26,16,.45)}
 .v2-hero-kicker{font-size:clamp(10px,.95vw,15px);line-height:1.4;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
-.v2-hero-intro>p:last-child{font-size:clamp(24px,3.2vw,51px);line-height:.99;letter-spacing:-.035em}
-.v2-hero-action{position:absolute;right:3%;top:51.5%;max-width:30%;text-align:right}
-.v2-hero-action>p{font-size:clamp(15px,1.62vw,26px);line-height:1.12;letter-spacing:-.03em;margin-bottom:20px;text-shadow:0 1px 10px rgba(26,33,16,.55)}
+.v2-hero-intro>.v2-hero-lead,.v2-hero-action>.v2-hero-motto{font-size:clamp(20px,2.4vw,39px);font-weight:400;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.v2-hero-intro>.v2-hero-lead{max-width:16ch}
+.v2-hero-action>.v2-hero-motto{max-width:24ch}
+.v2-hero-intro>.v2-hero-sub,.v2-hero-action>.v2-hero-invite{margin-top:14px;font-size:clamp(14px,1.32vw,20px);font-weight:400;line-height:1.34;letter-spacing:-.015em;color:rgba(255,253,246,.86);text-wrap:balance}
+.v2-hero-intro>.v2-hero-sub{max-width:29ch}
+.v2-hero-action>.v2-hero-invite{max-width:30ch}
+.v2-hero-action{position:absolute;right:3%;top:51.5%;max-width:34%;display:flex;flex-direction:column;align-items:flex-end;text-align:right;text-shadow:0 1px 10px rgba(20,26,16,.55)}
 .v2-hero-action .button{font-size:clamp(12px,1.15vw,18px);padding:12px 24px;min-height:clamp(44px,4vw,64px);gap:20px;white-space:nowrap}
 .v2-hero-foot{position:absolute;bottom:2.8%;left:3.8%;right:3.8%;display:flex;justify-content:space-between;gap:24px;border-top:1px solid rgba(255,253,246,.7);padding-top:14px;font-size:clamp(10px,.95vw,14px);line-height:1.2;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 6px #303829}
 .v2-about{margin-top:clamp(48px,4.6vw,76px)}
@@ -87,7 +92,7 @@
 .version-two .footer-bottom{border-color:#67715c;padding-bottom:50px}
 .version-two .footer-top p,.version-two .footer-top nav a,.version-two .footer-top nav button,.version-two .footer-events time,.version-two .footer-bottom{color:#dbe1cf}
 
-@media(min-width:1700px){.v2-hero h1{top:10%}.v2-hero-intro>p:last-child{font-size:54px}}
+@media(min-width:1700px){.v2-hero h1{top:10%}.v2-hero-intro>.v2-hero-lead,.v2-hero-action>.v2-hero-motto{font-size:39px}}
 @media(max-width:1100px){
   .version-two .v2-header{gap:16px;padding-left:20px}.version-two .v2-header .nav-links{gap:24px}.version-two .v2-header .nav-cta{padding-inline:20px}
   .version-two .v2-header .language{padding-left:12px}
@@ -98,7 +103,7 @@
 @media(max-width:860px){
   .version-two .v2-header .nav-links{display:none}.version-two .v2-header .language{margin-left:auto}.version-two .v2-header .menu-toggle{display:block}
   .version-two .mobile-nav.open{top:88px;left:3.35%;right:3.35%;font-size:17px;background:var(--paper);border:1px solid var(--line);gap:16px;max-height:calc(100dvh - 112px);overflow:auto}
-  .v2-hero-action .button{font-size:12px;padding-inline:18px;gap:12px}.v2-hero-action>p{font-size:15px}.v2-hero-intro>p:last-child{font-size:26px}
+  .v2-hero-action .button{font-size:12px;padding-inline:18px;gap:12px}.v2-hero-intro>.v2-hero-lead,.v2-hero-action>.v2-hero-motto{font-size:21px}.v2-hero-intro>.v2-hero-sub,.v2-hero-action>.v2-hero-invite{font-size:14px}
   .v2-hero-kicker{font-size:10px;margin-bottom:10px}.v2-hero-foot{padding-top:10px;font-size:9px;letter-spacing:.08em}
 
   .v2-about-accordion{margin-top:24px}.v2-about-accordion summary.button{font-size:12px;padding:10px 16px;gap:12px}
@@ -491,17 +496,15 @@ html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .1
      (2 × 1.04 line-height). Raised again the same day: the word moves from 93px to 68px (its accents still clear the
      logo row by ~29px) and the gap under it tightens from 28px to 18px, so the whole text block sits 35px higher and the
      subheader's second line lands on the dark trees instead of the sunlit bushes (their top edge is at ~48% of the hero). */
-  .hero-b .version-two .v2-hero{--hb-word-top:68px;--hb-size:calc(clamp(26px,7.6vw,32px) * var(--hb-scale,1));--hb-top:calc(var(--hb-word-top) + var(--hero-word) * 1.05 + 18px)}
+  .hero-b .version-two .v2-hero{--hb-word-top:68px;--hb-size:calc(clamp(23px,6.3vw,28px) * var(--hb-scale,1));--hb-top:calc(var(--hb-word-top) + var(--hero-word) * 1.05 + 18px)}
   .hero-b .version-two .v2-hero h1{top:var(--hb-word-top)}
-  .hero-b .version-two .v2-hero-intro{left:20px;top:var(--hb-top);bottom:auto;width:64%}
-  .hero-b .version-two .v2-hero-intro>p:last-child{font-size:var(--hb-size);line-height:1.04;letter-spacing:-.035em}
-  /* 17.11.2026: B sets both texts in two lines with their own breaks (br.hb-br): "Przestrzeń, w której / możesz być sobą",
-     "Spotkajmy się w indywidualnej / pracy z emocjami i ciałem". The desktop / A breaks are hidden here, and lines never re-wrap. */
-  .hero-b .version-two .v2-hero-intro>p:last-child br,.hero-b .version-two .v2-hero-action>p br{display:none}
-  .hero-b .version-two .v2-hero-intro>p:last-child br.hb-br,.hero-b .version-two .v2-hero-action>p br.hb-br{display:inline}
-  .hero-b .version-two .v2-hero-intro>p:last-child,.hero-b .version-two .v2-hero-action>p{white-space:nowrap}
-  .hero-b .version-two .v2-hero-action{left:20px;right:auto;top:calc(var(--hb-top) + var(--hb-size) * 2.08 + 14px);width:60%}
-  .hero-b .version-two .v2-hero-action>p{font-size:max(14px,calc(15px * var(--hb-scale,1)));line-height:1.4;letter-spacing:-.01em}
+  .hero-b .version-two .v2-hero-columns{position:absolute;left:20px;top:var(--hb-top);width:min(62%,255px);display:flex;flex-direction:column;gap:0;z-index:3}
+  .hero-b .version-two .v2-hero-intro{display:none}
+  .hero-b .version-two .v2-hero-action{position:static;inset:auto;width:100%;max-width:none;align-items:flex-start;text-align:left}
+  .hero-b .version-two .v2-hero-action>p{white-space:normal}
+  .hero-b .version-two .v2-hero-action>.v2-hero-motto{font-size:var(--hb-size);font-weight:400;line-height:1.08;letter-spacing:-.03em;max-width:19ch;text-wrap:balance}
+  .hero-b .version-two .v2-hero-action>.v2-hero-invite{margin-top:12px;font-size:max(14.5px,calc(16px * var(--hb-scale,1)));line-height:1.36;letter-spacing:-.015em;color:rgba(255,253,246,.88);max-width:26ch;text-wrap:balance}
+  .hero-b .version-two .v2-hero-action .hb-actions{margin-top:24px;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.hero-switch a{transition:none}}
 
