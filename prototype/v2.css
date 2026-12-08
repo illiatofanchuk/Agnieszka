@@ -285,7 +285,26 @@ html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .1
 .v2-hero-entrance .version-two .v2-hero-rear{animation:v2-bg-settle 2.4s cubic-bezier(.22,1,.36,1) both}
 .version-two .v2-hero-rear,.version-two .v2-hero h1,.version-two .v2-hero-intro,.version-two .v2-hero-action,.version-two .v2-hero-subject,.version-two .v2-hero-front{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .version-two .v2-hero-rear{transform-origin:50% 60%}
-@media(prefers-reduced-motion:reduce){.v2-hero-entrance .version-two .v2-hero-rear{animation:none!important}.version-two .v2-hero-rear,.version-two .v2-hero h1,.version-two .v2-hero-intro,.version-two .v2-hero-action{transform:none!important;will-change:auto}}
+@supports (animation-timeline: scroll()){
+  @keyframes v2-plx-rear{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,20svh,0)}}
+  @keyframes v2-plx-h1{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-12svh,0)}}
+  @keyframes v2-plx-intro{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-6svh,0)}}
+  @keyframes v2-plx-phone{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-8svh,0)}}
+  @keyframes v2-plx-phone-a{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-16svh,0)}}
+  .version-two .v2-hero-rear{animation:v2-plx-rear linear both;animation-timeline:scroll(root block);animation-range:0px 100svh}
+  .v2-hero-entrance .version-two .v2-hero-rear{animation:v2-bg-settle 2.4s cubic-bezier(.22,1,.36,1) both,v2-plx-rear linear both;animation-timeline:auto,scroll(root block);animation-range:normal,0px 100svh}
+  .version-two .v2-hero h1{animation:v2-plx-h1 linear both;animation-timeline:scroll(root block);animation-range:0px 100svh}
+  .version-two .v2-hero-intro,.version-two .v2-hero-action{animation:v2-plx-intro linear both;animation-timeline:scroll(root block);animation-range:0px 100svh}
+  .v2-hero-entrance .version-two .v2-hero-intro{animation:v2-text-in 1.3s cubic-bezier(.22,1,.36,1) 1.2s both,v2-plx-intro linear both;animation-timeline:auto,scroll(root block);animation-range:normal,0px 100svh}
+  .v2-hero-entrance .version-two .v2-hero-action{animation:v2-text-in 1.3s cubic-bezier(.22,1,.36,1) 1.35s both,v2-plx-intro linear both;animation-timeline:auto,scroll(root block);animation-range:normal,0px 100svh}
+  @media(max-width:600px){
+    .version-two .v2-hero-intro,.hero-b .version-two .v2-hero-action{animation-name:v2-plx-phone}
+    .version-two .v2-hero-action{animation-name:v2-plx-phone-a}
+    .v2-hero-entrance .version-two .v2-hero-intro,.hero-b.v2-hero-entrance .version-two .v2-hero-action{animation-name:v2-text-in,v2-plx-phone}
+    .v2-hero-entrance .version-two .v2-hero-action{animation-name:v2-text-in,v2-plx-phone-a}
+  }
+}
+@media(prefers-reduced-motion:reduce){.v2-hero-entrance .version-two .v2-hero-rear{animation:none!important}.version-two .v2-hero-rear,.version-two .v2-hero h1,.version-two .v2-hero-intro,.version-two .v2-hero-action{animation:none!important;transform:none!important;will-change:auto}}
 
 /* 13.11.2026 — "O mnie" as a bento grid. */
 

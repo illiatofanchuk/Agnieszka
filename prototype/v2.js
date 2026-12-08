@@ -543,9 +543,12 @@ document.addEventListener('click', e => {
 })();
 
 (function heroParallax() {
+  // Native CSS scroll-timeline handles parallax on the GPU compositor thread when supported; on touch devices without it,
+  // skipping JS scroll-linked transforms prevents the 1-2 frame iOS Safari compositor desync (flicker).
+  if (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline: scroll()')) return;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const wide = matchMedia('(min-width: 601px)');
-  // All parallax layers use GPU-composited translate3d transforms with cached hero geometry so iOS Safari does zero layout work on scroll.
   const specs = [
     ['.v2-hero-rear', 0.2],
     ['.v2-hero h1', -0.12],
@@ -571,9 +574,10 @@ document.addEventListener('click', e => {
   const update = () => {
     queued = false;
     if (!hero || !hero.isConnected) { measure(); if (!hero) return; }
+    const offMode = reduce.matches || !fine.matches;
     const y = Math.max(0, scrollY - heroTop);
-    if (y > heroH) return;
-    const isWide = wide.matches, offMode = reduce.matches;
+    if (!offMode && y > heroH) return;
+    const isWide = wide.matches;
     for (const item of nodes) {
       const k = isWide ? item.k : (heroB ? item.kPhoneB : item.kPhoneA);
       const off = offMode ? 0 : Math.round(y * k * 10) / 10;
@@ -587,6 +591,7 @@ document.addEventListener('click', e => {
   if (app) new MutationObserver(() => { measure(); queue(); }).observe(app, { childList: true });
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', () => { measure(); queue(); });
+  fine.addEventListener?.('change', queue);
   reduce.addEventListener?.('change', queue);
   wide.addEventListener?.('change', () => { measure(); queue(); });
   addEventListener('DOMContentLoaded', () => { measure(); queue(); });
@@ -598,6 +603,7 @@ document.addEventListener('click', e => {
 // so the word slides over the photo. The photo only moves down, so the strip it uncovers at the top lies above the viewport and needs no extra height. The texts use the `translate`
 // property and the photo `transform`. Reduced motion keeps everything still.
 (function pageHeroParallax() {
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const wide = matchMedia('(min-width: 601px)');
   const layers = [
@@ -610,18 +616,20 @@ document.addEventListener('click', e => {
     queued = false;
     const hero = document.querySelector('.version-two .v2-page-hero.is-photo');
     if (!hero) return;
+    const offMode = reduce.matches || !fine.matches;
     const y = Math.max(0, -hero.getBoundingClientRect().top);
-    if (y > hero.offsetHeight) return;
+    if (!offMode && y > hero.offsetHeight) return;
     for (const [sel, k, prop, kPhone] of layers) {
       const el = hero.querySelector(sel);
       if (!el) continue;
-      const off = reduce.matches ? 0 : y * (wide.matches ? k : kPhone);
+      const off = offMode ? 0 : y * (wide.matches ? k : kPhone);
       el.style[prop] = !off ? '' : prop === 'transform' ? `translate3d(0, ${off.toFixed(1)}px, 0)` : `0 ${off.toFixed(1)}px`;
     }
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
+  fine.addEventListener?.('change', queue);
   reduce.addEventListener?.('change', queue);
   wide.addEventListener?.('change', queue);
 })();
