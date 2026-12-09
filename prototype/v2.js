@@ -18,6 +18,7 @@ function headerV2() {
       <a href="${homeHref('joga')}">${tr('Studio Jogi', 'Studio Jogi')}</a>
       <a href="/warsztaty/"${navCurrent('/warsztaty')}>${tr('Warsztaty', 'Workshops')}</a>
       <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a>
+      <a href="/blog/"${navCurrent('/blog')}>Blog</a>
     </nav>
     <button class="language" data-language aria-label="${tr('Zmień język na angielski', 'Switch language to Polish')}">${lang === 'pl' ? 'PL / EN' : 'EN / PL'}</button>
     <div class="nav-actions">
@@ -29,7 +30,7 @@ function headerV2() {
   <nav class="mobile-nav" aria-label="${tr('Menu mobilne', 'Mobile menu')}">
     <a href="/o-mnie/"${navCurrent('/o-mnie')}>${tr('O mnie', 'About me')}</a><a href="${homeHref('sesje')}">${tr('Sesje 1:1', '1:1 sessions')}</a>
     <a href="${homeHref('joga')}">${tr('Studio Jogi', 'Studio Jogi')}</a><a href="/warsztaty/"${navCurrent('/warsztaty')}>${tr('Warsztaty', 'Workshops')}</a>
-    <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a><a href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a>
+    <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a><a href="/blog/"${navCurrent('/blog')}>Blog</a><a href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a>
     <button class="button" data-book="session">${tr('Umów sesję', 'Book a session')}</button>
   </nav>`;
 }
@@ -174,6 +175,327 @@ function aboutPage() {
       </div>
     </div>
   </section>`;
+}
+
+const blogCats = [
+  { id: 'all', pl: 'Wszystko', en: 'All' },
+  { id: 'therapy', pl: 'Terapia', en: 'Therapy' },
+  { id: 'yoga', pl: 'Joga', en: 'Yoga' },
+  { id: 'health', pl: 'Zdrowie', en: 'Health' }
+];
+const blogPosts = [
+  {
+    id: 'mozg-cialo-oddech',
+    cat: 'therapy',
+    date: '2025-09-12',
+    readMin: 18,
+    thumb: '/assets/v2/gallery/blog-mozg-cialo.jpg',
+    photo: { src: '/assets/v2/gallery/sesje-healing-wide.jpg', w: 1800, h: 1200, pos: '50% 42%', pl: 'Praca terapeutyczna w spokojnym gabinecie z misami dźwiękowymi', en: 'Therapeutic work in a calm room with singing bowls' },
+    title: {
+      pl: 'Mózg, ciało i oddech – integracja Brainspottingu z praktyką jogi',
+      en: 'Brain, body and breath — integrating Brainspotting with yoga practice'
+    },
+    excerpt: {
+      pl: 'Jak kierunek spojrzenia, uważny oddech i ruch pomagają uwolnić napięcia zapisane głęboko w układzie nerwowym.',
+      en: 'How gaze direction, mindful breathing and movement help release tension held deep in the nervous system.'
+    },
+    intro: {
+      pl: 'W ostatnich latach coraz częściej mówi się o podejściu holistycznym do zdrowia i dobrostanu. Psychologia, terapia somatyczna, joga czy ajurweda — wszystkie te ścieżki zwracają uwagę na głębokie powiązanie między ciałem, umysłem i emocjami. Jednym z narzędzi, które idealnie wpisuje się w tę koncepcję, jest Brainspotting. A kiedy zestawimy ją z praktyką jogi — szczególnie świadomego oddechu — otrzymujemy potężne narzędzie wspierające proces uzdrawiania i samorozwoju.',
+      en: 'In recent years, holistic approaches to health and well-being have received more and more attention. Psychology, somatic therapy, yoga and Ayurveda all point to the deep connection between body, mind and emotion. Brainspotting fits naturally into this view — and when paired with yoga practice, especially conscious breathing, it creates a grounded space for healing and personal growth.'
+    },
+    blocks: [
+      {
+        h2: { pl: 'Czym jest Brainspotting?', en: 'What is Brainspotting?' },
+        p: {
+          pl: ['Brainspotting to metoda terapeutyczna, która zakłada, że traumy i trudne doświadczenia zapisują się nie tylko w umyśle, ale także w ciele. Nasz wzrok i kierunek spojrzenia mogą pomóc dotrzeć do tych ukrytych „punktów” w mózgu, w których przechowywane są niewyrażone emocje. Podczas sesji terapeuta pomaga klientowi znaleźć tzw. brainspot — punkt spojrzenia związany z określonym odczuciem w ciele. To właśnie tam rozpoczyna się proces uwalniania nagromadzonego napięcia i emocji.'],
+          en: ['Brainspotting is a therapeutic method built on the understanding that trauma and difficult experiences are stored not only in thoughts, but also in the body. Where we look can help us reach the deeper subcortical areas where unexpressed emotions remain held. During a session, the therapist helps you find a “brainspot” — a gaze position linked to a felt sensation in the body, opening space for stored tension to unwind.']
+        }
+      },
+      {
+        h2: { pl: 'Joga jako wsparcie procesu terapeutycznego', en: 'Yoga as support for the therapeutic process' },
+        p: {
+          pl: ['Praktyka jogi od wieków uczy uważności na ciało, oddech i przepływ energii. Szczególnie joga kundalini, ze swoimi technikami oddechowymi (pranajama), mantrami i medytacją, otwiera przestrzeń na głębokie doświadczanie siebie.'],
+          en: ['For centuries, yoga has cultivated awareness of the body, breath and inner movement. Kundalini yoga in particular — with breathwork (pranayama), mantra and meditation — opens space for a deeper, grounded connection with yourself.']
+        },
+        ul: {
+          pl: [
+            'Joga reguluje układ nerwowy, redukując napięcie i stres.',
+            'Zwiększa świadomość ciała, co ułatwia zauważanie subtelnych odczuć podczas sesji Brainspottingu.',
+            'Wspiera proces uwalniania emocji poprzez ruch i oddech.',
+            'Buduje zasoby — spokój, stabilność i poczucie zakorzenienia.'
+          ],
+          en: [
+            'Regulates the nervous system, easing stress and chronic tension.',
+            'Deepens body awareness, making subtle sensations easier to notice during a Brainspotting session.',
+            'Supports emotional release through gentle movement and conscious breath.',
+            'Builds inner resources — calm, stability and a sense of grounding.'
+          ]
+        },
+        photo: { src: '/assets/v2/gallery/sesje-talk.jpg', w: 1800, h: 1200, pos: '50% 38%', pl: 'Spokojna rozmowa podczas sesji 1:1 w gabinecie', en: 'A calm conversation during a 1:1 session' }
+      },
+      {
+        h2: { pl: 'Oddech – most między mózgiem a ciałem', en: 'Breath — a bridge between brain and body' },
+        p: {
+          pl: ['Oddech jest jednym z najprostszych, a jednocześnie najbardziej skutecznych narzędzi do regulacji emocji. W Brainspottingu klient jest zachęcany do obserwowania tego, co dzieje się w ciele — a świadomy oddech potrafi pogłębić ten proces.'],
+          en: ['Breath is one of the simplest yet most effective tools for regulating emotion. In Brainspotting, you are invited to stay curious about bodily sensations — and conscious breathing naturally supports and deepens that process.']
+        },
+        ul: {
+          pl: [
+            'Głębokie, spokojne oddychanie aktywuje nerw błędny, odpowiedzialny za poczucie bezpieczeństwa i relaksu.',
+            'Techniki oddechowe z jogi (np. oddech ognia czy naprzemienny oddech) mogą przygotować ciało i umysł do pracy terapeutycznej.',
+            'W połączeniu z koncentracją wzrokową, oddech staje się „kotwicą”, która pozwala klientowi zostać w kontakcie z emocjami, zamiast przed nimi uciekać.'
+          ],
+          en: [
+            'Slow, deep breathing activates the vagus nerve, supporting safety and calm.',
+            'Yogic breathwork (such as alternate-nostril breathing or breath of fire) prepares both body and mind for deeper therapeutic work.',
+            'Paired with a steady gaze, the breath acts as an anchor that helps you stay present with difficult feelings instead of pulling away.'
+          ]
+        }
+      },
+      {
+        h2: { pl: 'Integracja w praktyce', en: 'Integration in practice' },
+        p: {
+          pl: ['Wyobraź sobie, że zaczynasz sesję jogi od kilku minut uważnej obserwacji oddechu. Twoje ciało powoli się rozluźnia, a umysł wycisza. Następnie wchodzisz w prostą pozycję siedzącą, zamykasz oczy i kierujesz wzrok w określony punkt, zwracając uwagę na pojawiające się odczucia. To, co zauważasz — napięcie w gardle, ucisk w brzuchu, ciepło w klatce piersiowej — staje się bramą do głębszego procesu.', 'Dzięki takiemu połączeniu Brainspotting i joga wzajemnie się uzupełniają:'],
+          en: ['Imagine beginning practice with a few quiet minutes observing your breath. Your body softens and the mind slows down. From a comfortable seated posture, you notice a subtle sensation — tightness in the throat, pressure in the belly, warmth in the chest — and let it become the doorway into deeper processing.', 'Together, Brainspotting and yoga complement each other naturally:']
+        },
+        ul: {
+          pl: [
+            'Brainspotting pomaga dotrzeć do źródła emocji.',
+            'Joga i oddech pozwalają bezpiecznie przeżyć i zintegrować doświadczenie.'
+          ],
+          en: [
+            'Brainspotting helps reach the emotional root held beneath words.',
+            'Yoga and breath allow the nervous system to move through and integrate what surfaces.'
+          ]
+        }
+      },
+      {
+        h2: { pl: 'Dlaczego warto łączyć te metody?', en: 'Why combine these approaches?' },
+        ul: {
+          pl: [
+            'Skuteczne uwalnianie napięć — ciało szybciej „oddaje” to, co było zamrożone w traumie.',
+            'Głębsze poczucie obecności — dzięki pracy z oddechem łatwiej pozostać w tu i teraz.',
+            'Holistyczne podejście — angażujemy nie tylko umysł, ale także ciało i energię życiową.',
+            'Trwałe efekty — regularna praktyka jogi i świadomego oddechu wspiera proces terapeutyczny poza gabinetem.'
+          ],
+          en: [
+            'Gentle release of stored tension — the body lets go of what once had to stay frozen.',
+            'Deeper presence — breath keeps you anchored in the here and now.',
+            'A whole-person approach — engaging thought, physical sensation and vitality together.',
+            'Lasting change — a regular yoga and breath routine sustains therapeutic integration between sessions.'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'medytacja-joga-terapia',
+    cat: 'yoga',
+    date: '2025-09-12',
+    readMin: 7,
+    thumb: '/assets/v2/gallery/blog-medytacja-joga.jpg',
+    photo: { src: '/assets/v2/gallery/warsztaty-goa-meditation.jpg', w: 1500, h: 1250, pos: '50% 42%', pl: 'Agnieszka medytuje na macie wśród zieleni', en: 'Agnieszka meditating on a mat surrounded by greenery' },
+    title: {
+      pl: 'Medytacja, joga i terapia – trzy ścieżki do uzdrowienia emocji',
+      en: 'Meditation, yoga and therapy — three paths to healing emotions'
+    },
+    excerpt: {
+      pl: 'Dlaczego połączenie uważnego ruchu, ciszy medytacji i rozmowy terapeutycznej działa głębiej niż sama analiza.',
+      en: 'Why bringing mindful movement, stillness and therapeutic support together reaches deeper than analysis alone.'
+    },
+    intro: {
+      pl: 'Często przychodzimy do pracy nad sobą z głową pełną pytań i przekonaniem, że jeśli tylko wszystko zrozumiemy, napięcie zniknie. Tymczasem ciało pamięta historie na długo przed tym, zanim umysł potrafi je nazwać. Połączenie medytacji, jogi i pracy terapeutycznej pozwala spotykać emocje na wszystkich trzech poziomach.',
+      en: 'We often arrive at personal work convinced that if we only understand everything intellectually, the tension will ease. Yet the body holds memories long before words can reach them. Bringing meditation, yoga and therapy together lets you meet emotion across body, mind and awareness.'
+    },
+    blocks: [
+      {
+        h2: { pl: 'Kiedy sama analiza przestaje wystarczać', en: 'When thinking it through is not enough' },
+        p: {
+          pl: ['Rozmowa porządkuje doświadczenie i przynosi ulgę, ale przewlekły stres i niewyrażone emocje często zostają w oddechu, barkach czy brzuchu. Bez włączenia ciała wracamy do tych samych schematów mimo dobrego zrozumienia sytuacji.'],
+          en: ['Conversation brings clarity and relief, yet long-held stress and unspoken feelings often stay lodged in your breath, shoulders or chest. Without inviting the body into the process, familiar patterns tend to return even when you understand them well.']
+        }
+      },
+      {
+        h2: { pl: 'Ruch jako bezpieczne wyjście z napięcia', en: 'Movement as a gentle outlet for tension' },
+        p: {
+          pl: ['W jodze nie chodzi o idealną formę pozycji, lecz o słuchanie sygnałów płynących z wnętrza. Płynny ruch i wydłużony wydech dają ciału wyraźny komunikat, że napięcie może stopniowo ustąpić.'],
+          en: ['Yoga here is never about forcing a shape — it is about listening inward. Steady movement and a softened exhale signal to your body that it is safe enough to let go bit by bit.']
+        },
+        ul: {
+          pl: [
+            'Joga uwalnia zastój energii nagromadzony po trudnych sytuacjach.',
+            'Uczy rozróżniania dyskomfortu rozwojowego od przekraczania własnych granic.',
+            'Buduje zaufanie do sygnałów płynących z ciała.'
+          ],
+          en: [
+            'Releases physical stagnation left behind after stressful periods.',
+            'Teaches the difference between healthy stretch and crossing personal boundaries.',
+            'Rebuilds trust in the quiet feedback your body offers.'
+          ]
+        }
+      },
+      {
+        h2: { pl: 'Cisza medytacji i obecność', en: 'Stillness, meditation and presence' },
+        p: {
+          pl: ['Medytacja nie wymaga pustego umysłu. Jest raczej życzliwym zatrzymaniem się przy tym, co akurat jest żywe — bez oceniania i pośpiechu. W takiej przestrzeni emocje nie muszą krzyczeć, żeby zostać usłyszane.'],
+          en: ['Meditation does not demand an empty mind. It is a warm pause with whatever is present right now — without rushing to fix or judge it. In that quiet space, emotions no longer have to shout to be heard.']
+        }
+      },
+      {
+        h2: { pl: 'Wspólny rytm w codzienności', en: 'Finding your own rhythm' },
+        p: {
+          pl: ['Każdy z tych trzech filarów wspiera pozostałe. Terapia pomaga dotrzeć do źródła schematów, ruch ułatwia ich ucieleśnienie, a medytacja uczy pozostawania blisko siebie także poza gabinetem i matą.'],
+          en: ['Each of these three pillars strengthens the other two: therapy illuminates old patterns, movement helps your body integrate change, and meditation anchors presence throughout everyday life.']
+        }
+      }
+    ]
+  },
+  {
+    id: 'odpornosc-ajurweda',
+    cat: 'health',
+    date: '2025-09-12',
+    readMin: 8,
+    thumb: '/assets/v2/gallery/blog-ajurweda.jpg',
+    photo: { src: '/assets/v2/gallery/joga-half-moon.jpg', w: 1500, h: 1248, pos: '50% 35%', pl: 'Agnieszka w pozycji półksiężyca — równowaga i lekkość w ciele', en: 'Agnieszka in half-moon posture — balance and steadiness in the body' },
+    title: {
+      pl: 'Jak wspierać odporność psychiczną i fizyczną dzięki ajurwedzie',
+      en: 'How to support mental and physical resilience with Ayurveda'
+    },
+    excerpt: {
+      pl: 'Codzienne rytuały, równowaga układu nerwowego i proste sposoby regeneracji zaczerpnięte z ajurwedy.',
+      en: 'Simple daily rituals, nervous-system steadiness and gentle restoration inspired by Ayurveda.'
+    },
+    intro: {
+      pl: 'Ajurweda patrzy na odporność nie jako na walkę z objawami, lecz jako na codzienną troskę o równowagę energii życiowej — ojas. Gdy ciało dostaje ciepło, regularność i przestrzeń na regenerację, umysł naturalnie zyskuje większą klarowność i spokój.',
+      en: 'Ayurveda approaches resilience not as fighting symptoms, but as tending daily to balance and vital energy — ojas. When your body receives warmth, steadiness and true rest, the mind naturally regains clarity and ease.'
+    },
+    blocks: [
+      {
+        h2: { pl: 'Odporność zaczyna się od układu nerwowego', en: 'Resilience starts in the nervous system' },
+        p: {
+          pl: ['Długotrwałe przeciążenie bodźcami i ciągłe tempo osłabiają zarówno sen, jak i trawienie oraz naturalną odporność organizmu. Pierwszym krokiem w stronę równowagi jest przywrócenie poczucia rytmu.'],
+          en: ['Ongoing overstimulation and constant rushing quietly wear down sleep, digestion and immunity alike. The first step back toward balance is restoring a steady, predictable rhythm.']
+        }
+      },
+      {
+        h2: { pl: 'Poranny i wieczorny rytuał bez presji', en: 'Morning and evening rituals without pressure' },
+        p: {
+          pl: ['W ajurwedzie największą moc mają małe, powtarzalne nawyki dopasowane do pory roku i Twojej aktualnej kondycji — nie sztywna lista zasad.'],
+          en: ['In Ayurveda, the deepest support comes from small, repeatable habits tuned to the season and your actual energy — never a rigid checklist.']
+        },
+        ul: {
+          pl: [
+            'Szklanka ciepłej wody rano i kilka spokojnych oddechów przed ekranami.',
+            'Ciepłe, lekkostrawne posiłki o zbliżonych porach dnia.',
+            'Wieczorne wyciszenie z ograniczonym światłem na godzinę przed snem.'
+          ],
+          en: [
+            'Warm water in the morning and a few unhurried breaths before checking screens.',
+            'Warm, nourishing meals taken around steady times of day.',
+            'A quiet wind-down hour before sleep with softer light and slower pace.'
+          ]
+        }
+      },
+      {
+        h2: { pl: 'Uważność na sygnały zmęczenia', en: 'Listening to early signs of fatigue' },
+        p: {
+          pl: ['Ciało zwykle wysyła delikatne sygnały dużo wcześniej, zanim pojawi się wyczerpanie: sztywność karku, płytszy oddech, rozdrażnienie. Nauka rozpoznawania ich pozwala reagować z czułością, zanim zabraknie sił.'],
+          en: ['Your body rarely reaches burnout overnight; it speaks first through subtle signals like a tight neck, shallow breathing or irritability. Learning to hear those cues early lets you rest with care rather than forcing through.']
+        }
+      },
+      {
+        h2: { pl: 'Małe kroki, które zostają na długo', en: 'Small steps that stay with you' },
+        p: {
+          pl: ['Zamiast zmieniać wszystko naraz, wybierz jeden drobny nawyk na najbliższy tydzień. Prawdziwa równowaga buduje się w spójności i życzliwości wobec własnego tempa.'],
+          en: ['Rather than changing everything overnight, choose one gentle practice for the week ahead. Real resilience grows through consistency and kindness toward your own pace.']
+        }
+      }
+    ]
+  }
+];
+
+const blogUrl = id => `/blog/?wpis=${encodeURIComponent(id)}`;
+function blogFilterKey() {
+  let k = 'all';
+  try { k = new URLSearchParams(location.search).get('kategoria') || 'all'; } catch {}
+  return blogCats.some(c => c.id === k) ? k : 'all';
+}
+function blogPostId() {
+  try { return new URLSearchParams(location.search).get('wpis'); } catch { return null; }
+}
+function blogCard(p, h = 'h2') {
+  const cat = blogCats.find(c => c.id === p.cat);
+  return `<article class="blog-card">
+    <div class="blog-media"><img class="blog-thumb" src="${p.thumb}" width="1024" height="1024" alt="${esc(p.title[lang])}" loading="lazy" decoding="async"><span class="blog-badge">${cat[lang]}</span></div>
+    <div class="blog-body">
+      <${h} class="blog-title"><a href="${blogUrl(p.id)}">${p.title[lang]}</a></${h}>
+      <p class="blog-desc">${p.excerpt[lang]}</p>
+      <div class="blog-foot"><p class="blog-meta"><span class="blog-time">${p.readMin} ${tr('min czytania', 'min read')}</span><span class="blog-date">${dateText(p.date)}</span></p></div>
+    </div>
+  </article>`;
+}
+function blogCardsHtml(filter, h = 'h2') {
+  return blogPosts.filter(p => filter === 'all' || p.cat === filter).map(p => blogCard(p, h)).join('');
+}
+function applyBlogFilter(key) {
+  $$('[data-blog-filter]').forEach(b => {
+    const on = b.dataset.blogFilter === key;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  const grid = $('.blog-grid');
+  if (grid) grid.innerHTML = blogCardsHtml(key);
+  try {
+    const url = new URL(location.href);
+    key === 'all' ? url.searchParams.delete('kategoria') : url.searchParams.set('kategoria', key);
+    history.replaceState(null, '', url);
+  } catch {}
+}
+function blogPage() {
+  const k = blogFilterKey();
+  return `<section class="container v2-blog-head" aria-labelledby="blog-title">
+      <h1 id="blog-title">Blog</h1>
+    </section>
+    <section id="wpisy" class="container blog-section" aria-label="${tr('Lista artykułów', 'Articles')}">
+      <div class="blog-toolbar">
+        <div class="filter-row" role="group" aria-label="${tr('Kategorie bloga', 'Blog categories')}">${blogCats.map(c => `<button class="filter ${c.id === k ? 'active' : ''}" data-blog-filter="${c.id}" aria-pressed="${c.id === k}">${c[lang]}</button>`).join('')}</div>
+      </div>
+      <div class="blog-grid">${blogCardsHtml(k)}</div>
+    </section>`;
+}
+function blogPostPage(id) {
+  const post = blogPosts.find(p => p.id === id);
+  if (!post) {
+    return `<section class="container product-missing">
+      <h1>${tr('Nie znaleźliśmy<br>tego wpisu.', 'We couldn\'t find<br>this article.')}</h1>
+      <p>${tr('Mógł zostać przeniesiony albo adres jest niepełny.', 'It may have been moved, or the link is incomplete.')}</p>
+      <a class="button" href="/blog/">${tr('Wróć do bloga', 'Back to blog')}<span class="arrow">${arrow}</span></a>
+    </section>`;
+  }
+  const cat = blogCats.find(c => c.id === post.cat);
+  document.title = `${post.title[lang]} — Blog — Agnieszka Feherpataky`;
+  const related = blogPosts.filter(p => p.id !== post.id);
+  const body = post.blocks.map(b => `${b.h2 ? `<h2>${b.h2[lang]}</h2>` : ''}${(b.p?.[lang] || []).map(t => `<p>${t}</p>`).join('')}${b.ul ? `<ul>${b.ul[lang].map(item => `<li>${item}</li>`).join('')}</ul>` : ''}${b.photo ? `<figure class="v2-article-figure"><img src="${b.photo.src}" width="${b.photo.w}" height="${b.photo.h}" alt="${esc(b.photo[lang])}" loading="lazy" style="object-position:${b.photo.pos}"></figure>` : ''}`).join('');
+  return `<article class="container v2-article" aria-labelledby="article-title">
+      <div class="v2-article-head">
+        <nav class="breadcrumbs v2-article-crumbs" aria-label="${tr('Ścieżka', 'Breadcrumb')}"><ol><li><a href="/blog/">Blog</a></li><li><a href="/blog/?kategoria=${post.cat}">${cat[lang]}</a></li></ol></nav>
+        <div class="v2-article-meta"><span class="v2-article-badge">${cat[lang]}</span><span>Agnieszka Feherpataky</span><span>${post.readMin} ${tr('min czytania', 'min read')}</span></div>
+        <h1 id="article-title">${post.title[lang]}</h1>
+        <p class="v2-article-lead">${post.intro[lang]}</p>
+      </div>
+      <figure class="v2-article-hero-media"><img src="${post.photo.src}" width="${post.photo.w}" height="${post.photo.h}" alt="${esc(post.photo[lang])}" fetchpriority="high" style="object-position:${post.photo.pos}"></figure>
+      <div class="v2-article-body">
+        ${body}
+        <aside class="v2-article-cta">
+          <div><h3>${tr('Chcesz porozmawiać o tym podejściu?', 'Would you like to talk about this approach?')}</h3><p>${tr('Pierwszym krokiem może być spokojna rozmowa o Twoich potrzebach i formie pracy.', 'A gentle conversation about your needs and way of working can be a simple first step.')}</p></div>
+          <button type="button" class="button" data-book="session">${tr('Umów sesję 1:1', 'Book a 1:1 session')}<span class="arrow">${arrow}</span></button>
+        </aside>
+      </div>
+    </article>
+    <section class="container section related" aria-label="${tr('Pozostałe wpisy', 'Other articles')}">
+      <div class="section-heading"><h2>${tr('Zobacz inne wpisy', 'Explore other articles')}</h2></div>
+      <div class="blog-grid">${related.map(p => blogCard(p, 'h3')).join('')}</div>
+    </section>`;
 }
 
 // 18.11.2026: an answer reads in two levels. The first sentence is the point (larger, ink, medium weight); the rest supports it (regular,
@@ -403,7 +725,7 @@ document.addEventListener('click', e => {
   // (1 = empty row). Rows 31-47 are the head, 48-73 shoulders and arms, 74-87 knees and blanket. Regenerate if the PNG changes.
   const HB_LEFT = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,.486,.478,.47,.466,.462,.456,.455,.454,.449,.445,.446,.442,.443,.444,.438,.441,.442,.432,.431,.437,.425,.419,.415,.412,.41,.408,.406,.404,.403,.402,.4,.398,.395,.393,.39,.387,.386,.387,.389,.391,.394,.396,.402,.354,.344,.339,.335,.332,.164,.157,.148,.142,.135,.127,.118,.16,.262,1,1,1,1,1,1,1,1,1,1,1,1];
   const HEAD_RIGHT = 0.08; // the hair's right edge from the image centre, in hero heights
-  const GAP = 16;          // clear space between a text line and the figure
+  const GAP = 6;           // clear space between text lines and the figure
   const EDGE = 12;         // clear space between the hair and the right screen edge
   const DRIFT = 0.05;      // the texts rise on scroll (parallax), so each line also clears the rows just above it
   // Tried in order: full-size text with the whole head on screen first, then smaller text, then letting the hair touch the edge.
@@ -432,16 +754,6 @@ document.addEventListener('click', e => {
           if (left < 1) need = Math.max(need, x0 + r.right - pr.left + GAP + (0.5 - left) * 1.5 * H);
         }
       }
-      const cta = box.querySelector('.hb-actions') || box.querySelector('.hb-cta');
-      if (cta && cta.offsetParent) {
-        const cr = cta.getBoundingClientRect();
-        const [cx0, cy0] = offsetInHero(cta, hero);
-        const a = Math.max(0, Math.floor((cy0 / H - DRIFT) * 100));
-        const b = Math.min(99, Math.floor((cy0 + cr.height) / H * 100));
-        let left = 1;
-        for (let i = a; i <= b; i++) left = Math.min(left, HB_LEFT[i]);
-        if (left < 1) need = Math.max(need, cx0 + cr.width + GAP + (0.5 - left) * 1.5 * H);
-      }
     }
     return need;
   };
@@ -461,7 +773,7 @@ document.addEventListener('click', e => {
       const need = needed(hero, H);
       if (need <= limits[relaxed]) { x = need; break; }
     }
-    hero.style.setProperty('--hb-fig', `${Math.max(W * .62, x).toFixed(1)}px`);
+    hero.style.setProperty('--hb-fig', `${Math.max(W * .56, x - 8).toFixed(1)}px`);
   };
   let queued = false;
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; fit(); }); } };
@@ -538,11 +850,11 @@ document.addEventListener('click', e => {
 // until it is fully out, scrolling UP pulls it back down by exactly the distance scrolled, so it leaves and returns at the speed of the finger or the
 // wheel (no timer, no snap). Back at the very top it is whole again. While the phone menu is open it stays put. Once the page has moved away from the
 // top the header gets a frosted light bar behind it (class is-stuck) so the white logo and links stay readable over light sections; over the hero
-// it stays transparent as before. The shop's product page keeps its plain static header.
+// it stays transparent as before.
 (function headerOnScroll() {
   let offset = 0, lastY = null, queued = false, hideBy = 0, maxScroll = 0, headerEl = null, stuck = false;
   const measure = () => {
-    headerEl = document.querySelector('.version-two:not(.product-view):not(.about-view) .v2-header');
+    headerEl = document.querySelector('.version-two .v2-header');
     maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     if (!headerEl) { hideBy = 0; return; }
     const was = headerEl.style.transform;
