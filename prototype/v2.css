@@ -331,7 +331,7 @@ html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .1
 .v2-bento figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .v2-bento-title{grid-column:1/8;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:clamp(300px,27vw,440px);background:var(--surface)}
 .v2-bento-title h2{font-size:clamp(44px,5.6vw,92px);line-height:1}
-.v2-bento-title p{font-size:clamp(16px,1.25vw,19px);line-height:1.45;color:var(--muted);max-width:34ch}
+.v2-bento-title p{font-size:clamp(16px,1.25vw,19px);line-height:1.45;color:var(--muted);max-width:44ch}
 .v2-bento-portrait{grid-column:8/13;grid-row:1/3}
 .v2-bento-portrait img{object-position:50% 20%}
 .v2-bento-intro{grid-column:1/5;grid-row:2;background:var(--v2-lime)}
