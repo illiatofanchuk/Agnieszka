@@ -174,7 +174,7 @@ function aboutPage() {
         <button type="button" class="button" data-book="session">${tr('Umów sesję 1:1', 'Book a 1:1 session')}<span class="arrow">${arrow}</span></button>
       </div>
     </div>
-  </section>`;
+  </section>${v2Reviews()}`;
 }
 
 const blogCats = [
@@ -626,10 +626,142 @@ function v2Shop() {
   </section>`;
 }
 
+const v2Testimonials = [
+  {
+    initials: 'KM',
+    author: 'Katarzyna M.',
+    service: { pl: 'Brainspotting', en: 'Brainspotting' },
+    lead: {
+      pl: '„Po kilku sesjach poczułam ulgę w miejscach w ciele, które od lat niosły napięcie.”',
+      en: '“After just a few sessions I felt a quiet release in places of my body that had carried tension for years.”'
+    },
+    body: {
+      pl: 'Agnieszka słucha tak uważnie i spokojnie, że po raz pierwszy nie musiałam niczego udawać.',
+      en: 'Agnieszka listens so calmly and attentively that, for the first time, I didn\'t have to pretend.'
+    }
+  },
+  {
+    initials: 'MK',
+    author: 'Michał K.',
+    service: { pl: 'Studio Jogi', en: 'Studio Jogi' },
+    fb: true,
+    lead: {
+      pl: '„Praktyka oddechu i ruchu u Agnieszki dała mi codzienny punkt oparcia.”',
+      en: '“Practising breath and movement with Agnieszka gave me a steady daily anchor.”'
+    },
+    body: {
+      pl: 'Wychodzę ze spotkań z jaśniejszą głową i spokojniejszym oddechem, nawet w najbardziej intensywnym tygodniu.',
+      en: 'I walk out of every session with a clearer mind and an easier breath, even in the busiest weeks.'
+    }
+  },
+  {
+    initials: 'AS',
+    author: 'Anna S.',
+    service: { pl: 'Warsztaty', en: 'Workshops' },
+    lead: {
+      pl: '„To była jedna z najważniejszych przestrzeni, w jakich byłam — bez oceniania i pośpiechu.”',
+      en: '“It was one of the most supportive spaces I have ever stepped into — with no judgement and no rushing.”'
+    },
+    body: {
+      pl: 'Z ogromnym szacunkiem do własnych granic i indywidualnego tempa każdego z nas.',
+      en: 'Held with deep respect for personal boundaries and each person\'s own pace.'
+    }
+  },
+  {
+    initials: 'TW',
+    author: 'Tomasz W.',
+    service: { pl: 'Sesje 1:1', en: '1:1 sessions' },
+    fb: true,
+    lead: {
+      pl: '„Pierwszy raz od dawna poczułem, że nie muszę niczego naprawiać na siłę.”',
+      en: '“For the first time in ages I felt I didn\'t have to force anything to get fixed.”'
+    },
+    body: {
+      pl: 'Wystarczyło zwolnić, posłuchać ciała i pozwolić emocjom wybrzmieć w bezpiecznym tempie.',
+      en: 'It was enough to slow down, listen to the body and let emotions move at a safe pace.'
+    }
+  },
+  {
+    initials: 'EN',
+    author: 'Ewa N.',
+    service: { pl: 'Brainspotting', en: 'Brainspotting' },
+    lead: {
+      pl: '„Niesamowite, jak wiele można usłyszeć, kiedy ciało wreszcie dostaje bezpieczną przestrzeń.”',
+      en: '“It amazed me how much becomes clear once the body is finally given a safe space.”'
+    },
+    body: {
+      pl: 'Delikatne prowadzenie sprawiło, że trudne emocje przestały mnie przytłaczać na co dzień.',
+      en: 'Gentle guidance helped me stop feeling overwhelmed by heavy emotions in everyday life.'
+    }
+  },
+  {
+    initials: 'PZ',
+    author: 'Piotr Z.',
+    service: { pl: 'Studio Jogi', en: 'Studio Jogi' },
+    fb: true,
+    lead: {
+      pl: '„Każde zajęcia to prawdziwy reset — wracam z nich do siebie i do spokoju.”',
+      en: '“Every class feels like a real reset — I come back to myself and to steadiness.”'
+    },
+    body: {
+      pl: 'Nawet kilkanaście minut świadomego oddechu zmienia sposób, w jaki przeżywam cały tydzień.',
+      en: 'Even a brief stretch of conscious breathing shifts how I move through the whole week.'
+    }
+  }
+];
+
+const reviewCardHtml = (item, i) => {
+  const fbLink = item.fb ? `<a class="v2-review-fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="/assets/v2/icons/facebook.png" width="16" height="16" alt="" loading="lazy">${tr('Zobacz na Facebooku', 'See on Facebook')}</a>` : '';
+  return `<article class="v2-review-card">
+  <span class="v2-review-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+  <blockquote class="v2-review-quote">
+    <p class="v2-review-lead">${item.lead[lang]}</p>
+    <p class="v2-review-support">${item.body[lang]}</p>
+  </blockquote>
+  <div class="v2-review-author">
+    <span class="v2-review-avatar" aria-hidden="true">${item.initials}</span>
+    <div class="v2-review-who">
+      <p class="v2-review-name">${item.author}</p>
+      <p class="v2-review-meta"><span>${item.service[lang]}</span>${fbLink}</p>
+    </div>
+  </div>
+</article>`;
+};
+
+const reviewPageHtml = page => {
+  const start = page * 2;
+  return v2Testimonials.slice(start, start + 2).map((item, k) => reviewCardHtml(item, start + k)).join('');
+};
+
+function v2Reviews() {
+  const chevL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+  const chevR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+  const pages = Math.ceil(v2Testimonials.length / 2);
+  return `<section id="wdziecznosc" class="v2-section v2-container v2-reviews" aria-labelledby="reviews-title">
+    <div class="v2-section-top">
+      <h2 id="reviews-title">${tr('Słowa wdzięczności', 'Words of gratitude')}</h2>
+    </div>
+    <div class="v2-reviews-stage" data-reviews data-active="0" style="--review-page:0">
+      <div class="v2-reviews-viewport">
+        <div class="v2-reviews-pages" aria-live="polite">
+          ${Array.from({ length: pages }, (_, p) => `<div class="v2-review-grid${p ? '' : ' is-active'}" data-review-page="${p}"${p ? ' aria-hidden="true"' : ''}>${reviewPageHtml(p)}</div>`).join('')}
+        </div>
+      </div>
+      <div class="v2-review-nav">
+        <button type="button" class="v2-review-btn" data-review-prev aria-label="${tr('Poprzednie opinie', 'Previous reviews')}">${chevL}</button>
+        <div class="v2-review-dots" role="tablist" aria-label="${tr('Wybierz zestaw opinii', 'Choose a review set')}">
+          ${Array.from({ length: pages }, (_, i) => `<button type="button" class="v2-review-dot${i ? '' : ' is-active'}" data-review-go="${i}" role="tab" aria-selected="${!i}" aria-label="${tr('Opinie', 'Reviews')} ${i + 1} ${tr('z', 'of')} ${pages}"><span class="v2-dot-ripple" aria-hidden="true"></span></button>`).join('')}
+        </div>
+        <button type="button" class="v2-review-btn" data-review-next aria-label="${tr('Następne opinie', 'Next reviews')}">${chevR}</button>
+      </div>
+    </div>
+  </section>`;
+}
+
 // Client edit 12.11.2026: Szkoła Klarowności, Wydarzenia and Blog are hidden; v2School() and v2EventsAndBlog() stay for a possible return.
 function homeSectionsV2() {
   // 19.11.2026: the Sklep block is off the home page (the shop stays in the header menu and at /sklep/). v2Shop() is kept so the block can return.
-  return v2About() + v2Sessions() + v2Yoga() + v2Workshops() + v2Upcoming();
+  return v2About() + v2Sessions() + v2Yoga() + v2Workshops() + v2Upcoming() + v2Reviews();
 }
 
 function contactV2() {
@@ -1355,4 +1487,56 @@ document.addEventListener('click', e => {
   target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   try { history.replaceState(null, '', href); } catch {}
 });
+
+// Editorial testimonials ("Słowa wdzięczności"): endless wraparound carousel with mobile horizontal track slide + touch swipe.
+(function reviewsControl() {
+  let sx = 0, sy = 0, swiping = null;
+  const go = (stage, next) => {
+    const pageEls = stage.querySelectorAll('[data-review-page]');
+    const pages = pageEls.length;
+    if (!pages) return;
+    const idx = ((next % pages) + pages) % pages;
+    const cur = Number(stage.dataset.active || 0);
+    if (idx === cur) return;
+    stage.dataset.active = String(idx);
+    stage.style.setProperty('--review-page', String(idx));
+    pageEls.forEach((el, i) => {
+      const on = i === idx;
+      el.classList.toggle('is-active', on);
+      el.toggleAttribute('aria-hidden', !on);
+    });
+    stage.querySelectorAll('[data-review-go]').forEach((btn, i) => {
+      const on = i === idx;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+  };
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-review-go], [data-review-prev], [data-review-next]');
+    if (!btn) return;
+    const stage = btn.closest('[data-reviews]');
+    if (!stage) return;
+    const cur = Number(stage.dataset.active || 0);
+    if (btn.hasAttribute('data-review-prev')) go(stage, cur - 1);
+    else if (btn.hasAttribute('data-review-next')) go(stage, cur + 1);
+    else go(stage, Number(btn.dataset.reviewGo));
+  });
+  document.addEventListener('touchstart', e => {
+    const stage = e.target.closest && e.target.closest('[data-reviews]');
+    if (!stage || e.touches.length !== 1) { swiping = null; return; }
+    swiping = stage;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!swiping || !e.changedTouches.length) return;
+    const stage = swiping;
+    swiping = null;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    const cur = Number(stage.dataset.active || 0);
+    go(stage, dx < 0 ? cur + 1 : cur - 1);
+  }, { passive: true });
+})();
 
