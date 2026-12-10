@@ -103,7 +103,7 @@ function homeHeroV2() {
       <img class="v2-hero-layer v2-hero-rear" src="/assets/v2/meadow-transparent-layers/meadow-rear-transparent.png" width="1536" height="1024" fetchpriority="high" alt="" aria-hidden="true">
       <img class="v2-hero-layer v2-hero-front" src="/assets/v2/meadow-transparent-layers/meadow-foreground-transparent.png" width="1536" height="1024" alt="" aria-hidden="true">
       <h1 id="hero-title">${textGenerate(tr('Bliskość', 'Within myself'))}</h1>
-      <img class="v2-hero-subject" src="/assets/v2/hero-subject-2.png" width="1536" height="1024" alt="" aria-hidden="true">
+      <img class="v2-hero-subject" src="/assets/v2/hero-subject-3.png?rev=20261210-21" width="3072" height="2048" alt="" aria-hidden="true">
     </div>
     <div class="v2-hero-columns">
       <div class="v2-hero-intro">
@@ -121,7 +121,7 @@ function homeHeroV2() {
 // Three paragraphs, the copy split only at sentence boundaries: the first is the statement, the other two support it.
 const aboutIntro = () => tr(['Pomagam Ci lepiej zrozumieć swoje emocje, usłyszeć potrzeby i zauważyć sygnały płynące z ciała.', 'Podczas naszych spotkań jest miejsce na rozmowę, ciszę i to, co trudno ubrać w słowa.', 'Wspólnie szukamy sposobu pracy, który będzie dla Ciebie odpowiedni — w Twoim tempie, z szacunkiem do Twoich granic.'], ['I help you better understand your emotions, listen to your needs and notice the signals from your body.', 'In our sessions, there is space for conversation, silence and whatever is hard to put into words.', 'Together, we find a way of working that feels right for you — at your pace, with respect for your boundaries.']);
 const aboutPortrait = (cls = '', loading = 'lazy') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/v2/portrait.png" alt="${tr('Portret Agnieszki w ciepłym świetle', 'A portrait of Agnieszka in warm light')}" width="1086" height="1448" loading="${loading}">`;
-const aboutHands = (cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/v2/about-hands.webp" alt="${tr('Dłonie złożone na sercu, biała lniana bluzka i mala z zielonym chwostem', 'Hands resting over the heart, a white linen blouse and mala beads with a green tassel')}" width="1157" height="1359" loading="lazy">`;
+const aboutHands = (cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/v2/gallery/about-hands-frame.jpg" alt="${tr('Dłonie złożone na sercu, biała lniana bluzka i mala z zielonym chwostem', 'Hands resting over the heart, a white linen blouse and mala beads with a green tassel')}" width="1299" height="1546" loading="lazy">`;
 // 13.11.2026: the hands tile became a small auto-advancing gallery. Each pill's fill is a CSS animation;
 // its animationend moves to the next photo, so hover, focus or leaving the viewport simply pause the animation.
 // One markup for every auto-advancing photo slider (the About bento and the Sesje 1:1 section); the controller below is generic.
@@ -131,7 +131,7 @@ const galleryHtml = (slides, cls, label) => `<figure class="${cls} v2-gallery" d
       </figure>`;
 const aboutGallery = () => {
   const slides = [
-    ['/assets/v2/about-hands.webp', 1157, 1359, 'hands', tr('Dłonie złożone na sercu, biała lniana bluzka i mala z zielonym chwostem', 'Hands resting over the heart, a white linen blouse and mala beads with a green tassel')],
+    ['/assets/v2/gallery/about-hands-frame.jpg', 1299, 1546, 'hands', tr('Dłonie złożone na sercu, biała lniana bluzka i mala z zielonym chwostem', 'Hands resting over the heart, a white linen blouse and mala beads with a green tassel')],
     ['/assets/v2/gallery/meditation.jpg', 900, 1125, 'meditation', tr('Agnieszka medytuje na plaży wśród drzew', 'Agnieszka meditating among trees on the beach')],
     ['/assets/v2/gallery/beach-yoga.jpg', 900, 1125, 'yoga', tr('Agnieszka w pozycji jogi na piaszczystej plaży', 'Agnieszka in a yoga pose on a sandy beach')],
     ['/assets/v2/gallery/session.jpg', 768, 960, 'session', tr('Rozmowa podczas sesji 1:1 w jasnym gabinecie', 'A conversation during a 1:1 session in a bright room')]
@@ -961,10 +961,10 @@ document.addEventListener('click', e => {
 // and, when that would push the head off-screen, steps the text size down a little instead.
 (function heroBFit() {
   const phone = matchMedia('(max-width: 600px)');
-  // Left outline of /assets/v2/hero-subject-2.png: leftmost opaque pixel per 1% of its height, as a fraction of its width
+  // Left outline of /assets/v2/hero-subject-3.png: leftmost opaque pixel per 1% of its height, as a fraction of its width
   // (1 = empty row). Rows 31-47 are the head, 48-73 shoulders and arms, 74-87 knees and blanket. Regenerate if the PNG changes.
-  const HB_LEFT = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,.486,.478,.47,.466,.462,.456,.455,.454,.449,.445,.446,.442,.443,.444,.438,.441,.442,.432,.431,.437,.425,.419,.415,.412,.41,.408,.406,.404,.403,.402,.4,.398,.395,.393,.39,.387,.386,.387,.389,.391,.394,.396,.402,.354,.344,.339,.335,.332,.164,.157,.148,.142,.135,.127,.118,.16,.262,1,1,1,1,1,1,1,1,1,1,1,1];
-  const HEAD_RIGHT = 0.08; // the hair's right edge from the image centre, in hero heights
+  const HB_LEFT = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,.486,.477,.469,.465,.462,.456,.454,.451,.449,.445,.445,.442,.443,.441,.438,.441,.441,.432,.431,.437,.425,.419,.415,.412,.41,.408,.406,.404,.403,.401,.4,.397,.395,.393,.39,.387,.386,.387,.389,.391,.394,.396,.402,.353,.344,.339,.335,.332,.164,.156,.148,.141,.135,.127,.117,.158,.262,1,1,1,1,1,1,1,1,1,1,1,1];
+  const HEAD_RIGHT = 0.0859; // the hair's right edge from the image centre, in hero heights
   const GAP = 6;           // clear space between text lines and the figure
   const EDGE = 12;         // clear space between the hair and the right screen edge
   const DRIFT = 0.05;      // the texts rise on scroll (parallax), so each line also clears the rows just above it
@@ -1646,5 +1646,177 @@ document.addEventListener('click', e => {
     const cur = Number(stage.dataset.active || 0);
     go(stage, dx < 0 ? cur + 1 : cur - 1);
   }, { passive: true });
+})();
+
+// Calendar20-style Date & Time overlaid pop-up picker for #booking-form
+(function datetimePickerModule() {
+  const pad = n => String(n).padStart(2, '0');
+  const toIso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseIso = iso => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+  };
+  const capFirst = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  const slots = Array.from({ length: 19 }, (_, i) => {
+    const mins = i * 30;
+    return `${pad(Math.floor(mins / 60) + 9)}:${pad(mins % 60)}`;
+  });
+
+  window.shortDateText = iso => {
+    const d = parseIso(iso);
+    if (!d) return '';
+    return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'pl-PL', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+  };
+
+  let st = { date: '', time: '', y: 2026, m: 11, trigger: null, onConfirm: null };
+
+  const monthHtml = () => {
+    const today = new Date();
+    const todayIso = toIso(today);
+    const first = new Date(st.y, st.m, 1);
+    const daysInMonth = new Date(st.y, st.m + 1, 0).getDate();
+    const startOffset = (first.getDay() + 6) % 7; // Monday-first
+    const weekdays = lang === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
+    const title = capFirst(new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'pl-PL', { month: 'long', year: 'numeric' }).format(first));
+    const minMonth = st.y < today.getFullYear() || (st.y === today.getFullYear() && st.m <= today.getMonth());
+    const chevL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+    const chevR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+
+    const cells = [];
+    for (let i = 0; i < startOffset; i++) cells.push('<span class="v2-cal-empty" aria-hidden="true"></span>');
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = `${st.y}-${pad(st.m + 1)}-${pad(day)}`;
+      const dow = new Date(st.y, st.m, day).getDay();
+      const isWeekend = dow === 0 || dow === 6;
+      const isPast = iso < todayIso;
+      const isDisabled = isPast || isWeekend;
+      const isSelected = st.date === iso;
+      const isToday = iso === todayIso;
+      const cls = ['v2-cal-day', isSelected ? 'is-selected' : '', isToday ? 'is-today' : ''].filter(Boolean).join(' ');
+      cells.push(`<button type="button" class="${cls}" data-cal-day="${iso}" ${isDisabled ? 'disabled' : ''} aria-pressed="${isSelected}" aria-label="${esc(window.shortDateText(iso))}">${day}</button>`);
+    }
+
+    return `<div class="v2-cal">
+      <div class="v2-cal-head">
+        <button type="button" class="v2-cal-nav" data-cal-prev aria-label="${tr('Poprzedni miesiąc', 'Previous month')}" ${minMonth ? 'disabled' : ''}>${chevL}</button>
+        <p class="v2-cal-title">${esc(title)}</p>
+        <button type="button" class="v2-cal-nav" data-cal-next aria-label="${tr('Następny miesiąc', 'Next month')}">${chevR}</button>
+      </div>
+      <div class="v2-cal-weekdays" aria-hidden="true">${weekdays.map(w => `<span>${w}</span>`).join('')}</div>
+      <div class="v2-cal-grid">${cells.join('')}</div>
+    </div>`;
+  };
+
+  const summaryHtml = () => {
+    const d = parseIso(st.date);
+    if (d && st.time) {
+      const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+      return `${tr('Wybrany termin:', 'Your appointment is set for')} <strong>${esc(fmt)}</strong> ${tr('o', 'at')} <strong>${esc(st.time)}</strong>.`;
+    }
+    return tr('Wybierz datę i godzinę spotkania.', 'Select a date and time for your appointment.');
+  };
+
+  const renderCard = keepSlots => {
+    const dlg = document.getElementById('datetime-picker');
+    if (!dlg) return;
+    const prevSlots = dlg.querySelector('.v2-picker-slots');
+    const scrollTop = keepSlots && prevSlots ? prevSlots.scrollTop : 0;
+    const scrollLeft = keepSlots && prevSlots ? prevSlots.scrollLeft : 0;
+    const closeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+    dlg.innerHTML = `<div class="v2-picker-card">
+      <div class="v2-picker-top">
+        <p class="v2-picker-heading">${tr('Wybierz dzień i godzinę', 'Choose date and time')}</p>
+        <button type="button" class="close v2-picker-close" data-picker-close aria-label="${tr('Zamknij wybór terminu', 'Close date and time picker')}">${closeIcon}</button>
+      </div>
+      <div class="v2-picker-main">
+        <div class="v2-picker-cal-wrap">${monthHtml()}</div>
+        <div class="v2-picker-slots" role="group" aria-label="${tr('Dostępne godziny', 'Available times')}">
+          <div class="v2-picker-slots-grid">${slots.map(t => `<button type="button" class="v2-slot-btn ${st.time === t ? 'is-selected' : ''}" data-cal-slot="${t}" aria-pressed="${st.time === t}">${t}</button>`).join('')}</div>
+        </div>
+      </div>
+      <div class="v2-picker-foot">
+        <p class="v2-picker-summary">${summaryHtml()}</p>
+        <button type="button" class="button v2-picker-continue" data-picker-confirm ${!st.date || !st.time ? 'disabled' : ''}>${tr('Zatwierdź', 'Continue')}</button>
+      </div>
+    </div>`;
+    const nextSlots = dlg.querySelector('.v2-picker-slots');
+    if (nextSlots) {
+      if (keepSlots) {
+        nextSlots.scrollTop = scrollTop;
+        nextSlots.scrollLeft = scrollLeft;
+      } else {
+        nextSlots.querySelector('.v2-slot-btn.is-selected')?.scrollIntoView({ block: 'center', inline: 'center' });
+      }
+    }
+  };
+
+  const closePicker = () => {
+    const dlg = document.getElementById('datetime-picker');
+    if (!dlg) return;
+    if (dlg.open) dlg.close();
+    if (!document.querySelector('dialog[open]')) document.body.classList.remove('dialog-open');
+    if (st.trigger && st.trigger.isConnected) st.trigger.focus();
+  };
+
+  window.openDatetimePicker = (trigger, initial, onConfirm) => {
+    const parsed = parseIso(initial.date);
+    const now = new Date();
+    const base = parsed && initial.date >= toIso(now) ? parsed : now;
+    st = {
+      date: initial.date || '',
+      time: initial.time || '',
+      y: base.getFullYear(),
+      m: base.getMonth(),
+      trigger,
+      onConfirm
+    };
+    let dlg = document.getElementById('datetime-picker');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.id = 'datetime-picker';
+      dlg.setAttribute('aria-label', tr('Wybór daty i godziny', 'Date and time selection'));
+      document.body.appendChild(dlg);
+    } else if (!dlg.isConnected) {
+      document.body.appendChild(dlg);
+    }
+    renderCard(false);
+    dlg.showModal();
+    document.body.classList.add('dialog-open');
+  };
+
+  document.addEventListener('click', e => {
+    const dlg = document.getElementById('datetime-picker');
+    if (!dlg || !dlg.open) return;
+    if (e.target === dlg || e.target.closest('[data-picker-close]')) {
+      closePicker();
+      return;
+    }
+    if (e.target.closest('[data-cal-prev]')) {
+      if (st.m === 0) { st.m = 11; st.y -= 1; } else st.m -= 1;
+      renderCard(true);
+      return;
+    }
+    if (e.target.closest('[data-cal-next]')) {
+      if (st.m === 11) { st.m = 0; st.y += 1; } else st.m += 1;
+      renderCard(true);
+      return;
+    }
+    const dayBtn = e.target.closest('[data-cal-day]');
+    if (dayBtn && !dayBtn.disabled) {
+      st.date = dayBtn.dataset.calDay;
+      renderCard(true);
+      return;
+    }
+    const slotBtn = e.target.closest('[data-cal-slot]');
+    if (slotBtn) {
+      st.time = slotBtn.dataset.calSlot;
+      renderCard(true);
+      return;
+    }
+    if (e.target.closest('[data-picker-confirm]') && st.date && st.time) {
+      if (typeof st.onConfirm === 'function') st.onConfirm({ date: st.date, time: st.time });
+      closePicker();
+    }
+  });
 })();
 
