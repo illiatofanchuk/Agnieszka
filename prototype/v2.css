@@ -1249,9 +1249,12 @@ html[lang=en] .version-two .v2-hero{--hero-word:calc((100cqw - 9.4vw - 1px) * .1
 .version-two .v2-select-group-items{display:grid;gap:2px}
 .version-two .v2-select-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;padding:9px 12px;border:0;border-radius:14px;background:transparent;color:var(--ink);font-size:15px;font-weight:400;line-height:1.35;text-align:left;cursor:pointer;transition:background-color .14s ease,color .14s ease}
 .version-two .v2-select-option.is-nested{padding-left:22px}
-.version-two .v2-select-option:hover,.version-two .v2-select-option.is-selected{background:#efede3}
+.version-two .v2-select-option.is-selected{background:#efede3;color:var(--ink);font-weight:500}
+@media(hover:hover) and (pointer:fine){.version-two .v2-select-option:hover{background:#efede3}}
 .version-two .v2-select-option:focus-visible{background:#efede3;box-shadow:inset 0 0 0 1px rgba(48,56,41,.38);outline:none}
-.version-two .v2-select-option.is-selected{color:var(--ink);font-weight:500}
+.version-two .field .field-trigger.has-value:disabled{color:var(--muted);background-color:#f4f2ea;cursor:not-allowed}
+.version-two .field-datetime-wrap{display:grid;gap:6px}
+.version-two .field-note{margin:0;padding-inline:2px;font-size:13px;line-height:1.45;color:var(--muted)}
 .version-two .v2-select-check{flex:none;display:grid;place-items:center;width:16px;height:16px;opacity:0;transition:opacity .14s ease}
 .version-two .v2-select-check svg{width:15px;height:15px}
 .version-two .v2-select-option.is-selected .v2-select-check{opacity:1}
