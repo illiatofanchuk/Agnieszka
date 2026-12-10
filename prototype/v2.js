@@ -498,6 +498,114 @@ function blogPostPage(id) {
     </section>`;
 }
 
+function privacyPage() {
+  const blank = (pl, en) => `<span class="v2-legal-blank">[${tr(pl, en)}]</span>`;
+  return `<article class="container v2-legal" aria-labelledby="legal-title">
+    <header class="v2-legal-head">
+      <nav class="breadcrumbs" aria-label="${tr('Ścieżka', 'Breadcrumb')}"><ol><li><a href="/">${tr('Strona główna', 'Home')}</a></li><li aria-current="page">${tr('Polityka prywatności', 'Privacy policy')}</li></ol></nav>
+      <h1 id="legal-title">${tr('Polityka prywatności', 'Privacy policy')}</h1>
+      <p class="v2-legal-lead">${tr(
+        'Niniejsza Polityka prywatności zawiera informacje dotyczące przetwarzania danych osobowych przez Agnieszkę Feherpataky (',
+        'This Privacy Policy provides information on the processing of personal data by Agnieszka Feherpataky ('
+      )}${blank('pełna nazwa działalności / firmy do uzupełnienia', 'full registered business name to be completed')}${tr(
+        ') w charakterze administratora danych w rozumieniu art. 4 pkt 7 RODO (Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r.), a także zasady korzystania z plików cookies i podobnych technologii oraz przysługujące Ci prawa.',
+        ') as the data controller within the meaning of Article 4(7) of the GDPR (Regulation (EU) 2016/679 of 27 April 2016), as well as rules on cookies and similar technologies and your rights.'
+      )}</p>
+      <p class="v2-legal-date">${tr('Ostatnia aktualizacja:', 'Last updated:')} ${blank('data publikacji do uzupełnienia', 'publication date to be completed')}</p>
+    </header>
+
+    <div class="v2-legal-body">
+      <section aria-labelledby="p1">
+        <h2 id="p1">${tr('1. Administrator danych', '1. Data controller')}</h2>
+        <p>${tr('Administratorem Twoich danych osobowych jest Agnieszka Feherpataky', 'The controller of your personal data is Agnieszka Feherpataky')} — ${blank('pełna nazwa firmy lub jednoosobowej działalności gospodarczej', 'full registered business name')}, ${tr('z siedzibą / adresem do korespondencji:', 'with registered / correspondence address:')} ${blank('ulica i numer, kod pocztowy, miejscowość', 'street and number, postal code, city')}, NIP: ${blank('do uzupełnienia', 'to be completed')}, ${blank('REGON / KRS — jeśli dotyczy', 'REGON / KRS — if applicable')} ${tr('(dalej: „Administrator”).', '(hereinafter: the “Controller”).')}</p>
+        <p>${tr('Jeśli masz jakiekolwiek pytania dotyczące przetwarzania danych osobowych lub chcesz skorzystać z przysługujących Ci na gruncie RODO praw, skontaktuj się ze mną e-mailem pod adresem', 'If you have any questions about the processing of your personal data or wish to exercise your rights under the GDPR, contact me by email at')} ${blank('adres e-mail do uzupełnienia', 'email address to be completed')}, ${tr('telefonicznie pod numerem', 'by phone at')} ${blank('numer telefonu do uzupełnienia', 'phone number to be completed')} ${tr('lub pisemnie na adres wskazany powyżej.', 'or in writing to the address above.')}</p>
+        <div class="v2-legal-slot">
+          <p class="v2-legal-slot-label">${tr('Opcjonalnie — do uzupełnienia przez właścicielkę strony', 'Optional — to be completed by the site owner')}</p>
+          <p>${tr('Jeżeli zapisy na sesje 1:1, praktyki jogi lub warsztaty będą obsługiwane przez zewnętrzny system rezerwacji (np. kalendarz online), w tym miejscu należy wpisać jego nazwę oraz informację o zasadach przekazywania danych.', 'If bookings for 1:1 sessions, yoga classes or workshops are handled by an external scheduling tool (e.g. an online calendar), add its name and data-transfer note here.')}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="p2">
+        <h2 id="p2">${tr('2. Jakie dane przetwarzamy', '2. What data we process')}</h2>
+        <p>${tr('Korzystanie ze strony nie wymaga zakładania konta. Dane osobowe zbierane są wtedy, gdy kontaktujesz się przez formularz zgłoszeniowy, wiadomość e-mail, telefonicznie lub zapisujesz się na sesję indywidualną (np. Brainspotting, Chakra Healing), zajęcia jogi, medytacji albo warsztaty. W zależności od sprawy mogą to być:', 'Using this website does not require creating an account. Personal data is collected when you reach out via the booking form, email, or phone, or when you register for an individual session (e.g. Brainspotting, Chakra Healing), yoga, meditation or workshops. Depending on the inquiry, this may include:')}</p>
+        <ul>
+          <li>${tr('dane kontaktowe: imię i nazwisko, adres e-mail oraz numer telefonu (jeśli go podasz);', 'contact details: full name, email address and phone number (if provided);')}</li>
+          <li>${tr('dane dotyczące zgłoszenia: wybrana forma spotkania lub warsztatu, preferowany termin i format (online lub stacjonarnie) oraz treść wiadomości — bez wpisywania wrażliwych danych o zdrowiu w formularzu kontaktowym;', 'inquiry details: chosen session or workshop, preferred timing and format (online or in person), and your message — without entering sensitive health data in the initial contact form;')}</li>
+          <li>${tr('dane rozliczeniowe (w przypadku usług płatnych, warsztatów lub produktów ze sklepu):', 'billing and settlement details (for paid services, workshops or shop items):')} ${blank('dane do rachunku / faktury do uzupełnienia zgodnie z formą rozliczeń', 'invoice / receipt details to be completed according to your billing setup')};</li>
+          <li>${tr('dane techniczne zbierane automatycznie podczas wizyty na stronie: adres IP, data i czas połączenia oraz podstawowe informacje o przeglądarce i urządzeniu.', 'technical data collected automatically during visits: IP address, date and time of connection, and basic browser and device information.')}</li>
+        </ul>
+        <p>${tr('Podanie danych kontaktowych jest dobrowolne, lecz niezbędne do odpowiedzi na wiadomość, ustalenia szczegółów sesji czy udziału w warsztatach.', 'Providing contact details is voluntary, though necessary to reply to your message, arrange a session or join a workshop.')}</p>
+      </section>
+
+      <section aria-labelledby="p3">
+        <h2 id="p3">${tr('3. Cel i podstawa przetwarzania', '3. Purpose and legal basis of processing')}</h2>
+        <p>${tr('Dane osobowe są przetwarzane w następujących celach i na następujących podstawach prawnych:', 'Personal data is processed for the following purposes and on the following legal bases:')}</p>
+        <ul>
+          <li>${tr('odpowiedź na zapytanie, umówienie terminu oraz realizacja sesji 1:1, zajęć jogi, medytacji, warsztatów lub zamówień — jako niezbędne do podjęcia działań na Twoje żądanie przed zawarciem umowy oraz do jej wykonania (art. 6 ust. 1 lit. b RODO);', 'answering inquiries, scheduling and delivering 1:1 sessions, yoga, meditation, workshops or orders — necessary to take steps at your request prior to entering into a contract and for its performance (Art. 6(1)(b) GDPR);')}</li>
+          <li>${tr('wystawienie i przechowywanie dokumentów księgowych oraz wypełnienie obowiązków podatkowych i rachunkowych (art. 6 ust. 1 lit. c RODO);', 'issuing and storing accounting documents and fulfilling tax and accounting obligations (Art. 6(1)(c) GDPR);')}</li>
+          <li>${tr('kontakt organizacyjny dotyczący umówionych spotkań (w tym potwierdzenia i zmiany terminu), obsługa reklamacji oraz ustalenie, dochodzenie lub obrona przed ewentualnymi roszczeniami — w prawnie uzasadnionym interesie Administratora (art. 6 ust. 1 lit. f RODO);', 'organisational correspondence regarding scheduled sessions (including confirmations and rescheduling), handling complaints, and establishing, pursuing or defending legal claims — in the Controller\'s legitimate interest (Art. 6(1)(f) GDPR);')}</li>
+          <li>${tr('zapewnienie bezpieczeństwa, ciągłości i sprawnego działania strony internetowej (art. 6 ust. 1 lit. f RODO);', 'ensuring the security, stability and proper operation of the website (Art. 6(1)(f) GDPR);')}</li>
+          <li>${blank('opcjonalnie: wysyłka newslettera lub informacji o nowych warsztatach i wydarzeniach — wyłącznie na podstawie Twojej dobrowolnej zgody (art. 6 ust. 1 lit. a RODO), jeśli usługa zostanie uruchomiona', 'optional: sending a newsletter or updates on upcoming workshops and events — solely on the basis of your voluntary consent (Art. 6(1)(a) GDPR), if enabled')}.</li>
+        </ul>
+        <p>${tr('Wobec osób korzystających ze strony nie jest stosowane w pełni zautomatyzowane podejmowanie decyzji ani profilowanie wywołujące skutki prawne.', 'No fully automated decision-making or profiling producing legal effects is carried out with respect to visitors.')}</p>
+      </section>
+
+      <section aria-labelledby="p4">
+        <h2 id="p4">${tr('4. Jak długo przechowujemy dane', '4. How long we keep your data')}</h2>
+        <p>${tr('Dane osobowe przechowywane są nie dłużej, niż jest to niezbędne do realizacji wskazanych celów:', 'Personal data is stored for no longer than necessary to achieve the stated purposes:')}</p>
+        <ul>
+          <li>${tr('dane związane z rezerwacją i realizacją sesji, zajęć lub warsztatów (art. 6 ust. 1 lit. b RODO) — przez czas współpracy, a następnie do upływu terminu przedawnienia roszczeń wynikającego z przepisów Kodeksu cywilnego', 'data related to bookings and delivery of sessions, classes or workshops (Art. 6(1)(b) GDPR) — for the duration of cooperation and until expiry of statutory limitation periods under civil law')} ${blank('lub inny okres do uzupełnienia, jeśli dotyczy', 'or another period to be completed, if applicable')};</li>
+          <li>${tr('dokumenty księgowe i rozliczeniowe (art. 6 ust. 1 lit. c RODO) — przez 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin płatności podatku;', 'accounting and billing documents (Art. 6(1)(c) GDPR) — for 5 years from the end of the calendar year in which the tax payment deadline expired;')}</li>
+          <li>${tr('korespondencja i zapytania przetwarzane na podstawie prawnie uzasadnionego interesu (art. 6 ust. 1 lit. f RODO) — przez czas potrzebny do załatwienia sprawy lub do momentu wniesienia skutecznego sprzeciwu, a w razie sporu do prawomocnego zakończenia postępowania;', 'correspondence and inquiries processed under legitimate interest (Art. 6(1)(f) GDPR) — for the time needed to resolve the matter or until a valid objection is raised, and in the event of a dispute until its final conclusion;')}</li>
+          <li>${tr('dane przetwarzane na podstawie zgody (np. newsletter, jeśli dotyczy) — do momentu jej wycofania.', 'data processed on the basis of consent (e.g. newsletter, if applicable) — until consent is withdrawn.')}</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="p5">
+        <h2 id="p5">${tr('5. Komu przekazujemy dane', '5. Who we share data with')}</h2>
+        <p>${tr('Dane osobowe nie są sprzedawane ani udostępniane podmiotom trzecim do celów reklamowych. W zakresie niezbędnym do działania strony i organizacji spotkań odbiorcami danych mogą być:', 'Personal data is never sold or shared with third parties for advertising purposes. To the extent necessary to operate the website and organise sessions, recipients may include:')}</p>
+        <ul>
+          <li>${tr('dostawca hostingu strony internetowej i poczty elektronicznej:', 'website hosting and email service provider:')} ${blank('nazwa dostawcy do uzupełnienia', 'provider name to be completed')};</li>
+          <li>${tr('zewnętrzne narzędzia wspierające zapisy, płatności online lub wysyłkę wiadomości (jeśli są używane):', 'external booking, online payment or mailing tools (if used):')} ${blank('nazwy dostawców — np. system rezerwacji, operator płatności, platforma newslettera — do uzupełnienia lub usunięcia', 'provider names — e.g. booking tool, payment operator, newsletter service — to be completed or removed')};</li>
+          <li>${tr('podmioty wspierające obsługę księgową, podatkową lub prawną (jeśli dotyczy):', 'accounting, tax or legal advisors (if applicable):')} ${blank('biuro rachunkowe / doradztwo — do uzupełnienia lub usunięcia', 'accounting firm / advisors — to be completed or removed')};</li>
+          <li>${tr('uprawnione organy państwowe lub sądy, gdy obowiązek przekazania danych wynika wprost z przepisów prawa.', 'authorised public authorities or courts where disclosure is required by law.')}</li>
+        </ul>
+        <p>${tr('Jeżeli w związku z wybranymi narzędziami IT dane byłyby przekazywane poza Europejski Obszar Gospodarczy (EOG), transfer odbywa się wyłącznie na podstawie decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony albo standardowych klauzul umownych zatwierdzonych przez Komisję Europejską; masz prawo uzyskać informacje o tych zabezpieczeniach.', 'Where selected IT providers transfer data outside the European Economic Area (EEA), transfers occur solely under an EU adequacy decision or Standard Contractual Clauses approved by the European Commission; you have the right to request information on those safeguards.')}</p>
+      </section>
+
+      <section aria-labelledby="p6">
+        <h2 id="p6">${tr('6. Twoje prawa', '6. Your rights')}</h2>
+        <p>${tr('Zgodnie z RODO przysługuje Ci:', 'Under the GDPR, you have the right to:')}</p>
+        <ul>
+          <li>${tr('prawo dostępu do swoich danych osobowych (w tym informacji o celach i sposobach ich przetwarzania) oraz otrzymania ich kopii;', 'access your personal data (including information on processing purposes and methods) and receive a copy of it;')}</li>
+          <li>${tr('prawo do sprostowania danych, gdy są nieprawidłowe lub niekompletne;', 'rectify your data if it is inaccurate or incomplete;')}</li>
+          <li>${tr('prawo do usunięcia danych, jeżeli nie są już niezbędne do celów przetwarzania, cofnięto zgodę lub brak innej podstawy do ich dalszego przechowywania;', 'request erasure of your data when it is no longer necessary, consent has been withdrawn, or no other legal basis applies;')}</li>
+          <li>${tr('prawo do ograniczenia przetwarzania danych (np. na czas weryfikacji ich prawidłowości lub oceny zasadności sprzeciwu);', 'restrict processing of your data (e.g. while verifying its accuracy or assessing an objection);')}</li>
+          <li>${tr('prawo do przenoszenia danych przetwarzanych w sposób zautomatyzowany na podstawie zgody lub umowy;', 'data portability for data processed by automated means on the basis of consent or contract;')}</li>
+          <li>${tr('prawo do wniesienia w dowolnym momencie sprzeciwu wobec przetwarzania danych opartego na naszym prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO) z przyczyn związanych z Twoją szczególną sytuacją;', 'object at any time, on grounds relating to your particular situation, to processing based on legitimate interest (Art. 6(1)(f) GDPR);')}</li>
+          <li>${tr('prawo do wycofania zgody w dowolnym momencie (gdy przetwarzanie odbywa się na jej podstawie), bez wpływu na zgodność z prawem przetwarzania przed jej wycofaniem;', 'withdraw consent at any time (where processing relies on consent), without affecting the lawfulness of processing prior to withdrawal;')}</li>
+          <li>${tr('prawo wniesienia skargi do organu nadzorczego — Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).', 'lodge a complaint with the supervisory authority — the President of the Personal Data Protection Office (ul. Stawki 2, 00-193 Warsaw, Poland).')}</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="p7">
+        <h2 id="p7">${tr('7. Pliki cookies i usługi zewnętrzne', '7. Cookies and external services')}</h2>
+        <p>${tr('W obecnej wersji strona nie używa plików cookies do analityki, statystyk ani wyświetlania reklam. W pamięci przeglądarki (localStorage) zapisywane są wyłącznie niezbędne ustawienia techniczne, takie jak wybrany język strony (PL/EN), aby ułatwić korzystanie z serwisu. Możesz je w każdej chwili usunąć lub zablokować w ustawieniach swojej przeglądarki (np. Chrome, Firefox, Opera, Safari).', 'In its current version, this website does not use cookies for analytics, statistics or advertising. Only essential technical preferences, such as your selected language (PL/EN), are stored in browser localStorage for convenience. You can clear or block these at any time in your browser settings (e.g. Chrome, Firefox, Opera, Safari).')}</p>
+        <div class="v2-legal-slot">
+          <p class="v2-legal-slot-label">${tr('Do uzupełnienia przed uruchomieniem wersji finalnej', 'To be completed before final launch')}</p>
+          <p>${tr('Jeśli przed publikacją zostaną wdrożone narzędzia analityczne (np. Google Analytics, Meta Pixel), formularz z ochroną antyspamową, płatności online lub wtyczki mediów społecznościowych (np. Facebook, Instagram), wpisz tutaj ich nazwy, zakres zbieranych danych technicznych oraz zasady zarządzania zgodami na cookies.', 'If analytics tools (e.g. Google Analytics, Meta Pixel), anti-spam protection, online payments or social media integrations (e.g. Facebook, Instagram) are added prior to launch, describe them here along with cookie consent management details.')}</p>
+        </div>
+        <p>${tr('W związku ze stosowaniem plików cookies i podobnych technologii na urządzeniu końcowym przysługuje Ci także prawo wniesienia skargi do Prezesa Urzędu Komunikacji Elektronicznej.', 'With respect to cookies and similar technologies stored on your terminal device, you also have the right to lodge a complaint with the President of the Office of Electronic Communications (UKE).')}</p>
+      </section>
+
+      <section aria-labelledby="p8">
+        <h2 id="p8">${tr('8. Zmiany polityki', '8. Changes to this policy')}</h2>
+        <p>${tr('Niniejsza Polityka prywatności może być aktualizowana w przypadku zmian w funkcjonowaniu strony, wdrożenia systemu rezerwacji lub sklepu online albo zmian w obowiązujących przepisach prawa. Aktualna wersja dokumentu wraz z datą ostatniej aktualizacji jest zawsze dostępna na tej stronie.', 'We may update this Privacy Policy when the website features, online booking or shop setup, or applicable laws change. The current version together with the latest update date is always published on this page.')}</p>
+      </section>
+    </div>
+  </article>`;
+}
+
 // 18.11.2026: an answer reads in two levels. The first sentence is the point (larger, ink, medium weight); the rest supports it (regular,
 // olive-tinted). The copy is only cut at the end of the first sentence, nothing is rewritten. No lookbehind (older iOS Safari rejects it).
 function answerHtml(text) {
