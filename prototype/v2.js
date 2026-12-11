@@ -1,5 +1,16 @@
 'use strict';
 
+const lowDataConnection = () => {
+  try {
+    const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    return !!(c && (c.saveData || /(^|slow-)2g/.test(c.effectiveType || '')));
+  } catch { return false; }
+};
+const syncLowData = () => document.documentElement.classList.toggle('v2-low-data', lowDataConnection());
+syncLowData();
+try { navigator.connection?.addEventListener?.('change', syncLowData); } catch {}
+const webpUrl = s => String(s || '').replace(/\.(png|jpe?g)(\?.*)?$/i, '.webp$2');
+
 function v2SectionLabel(number, pl, en) {
   return `<div class="v2-section-label"><span>${number} / ${tr(pl, en)}</span><span aria-hidden="true"></span></div>`;
 }
@@ -40,7 +51,7 @@ function v2PageHero(kind) {
   const workshops = kind === 'workshops';
   const down = '<svg class="down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v15M5 13l7 7 7-7"/></svg>';
   return `<section class="v2-page-hero ${workshops ? 'is-photo' : 'is-dark'}" data-top="${workshops ? '#bbaf93' : '#303829'}" aria-labelledby="page-title">
-    ${workshops ? `<img class="v2-page-hero-photo" src="/assets/workshop.jpg" width="1600" height="1067" fetchpriority="high" alt="${tr('Swobodny ruch na plaży o zachodzie słońca', 'Free movement on the beach at sunset')}">` : ''}
+    ${workshops ? `<img class="v2-page-hero-photo" src="/assets/workshop.webp" width="1441" height="2160" fetchpriority="high" decoding="async" alt="${tr('Swobodny ruch na plaży o zachodzie słońca', 'Free movement on the beach at sunset')}">` : ''}
     <h1 id="page-title">${workshops ? tr('Warsztaty', 'Workshops') : tr('Sklep', 'Shop')}</h1>
     <div class="v2-page-hero-row">
       <p class="v2-page-hero-lead">${workshops ? tr('Przestrzeń <br>do odkrywania.', 'Space <br>to explore.') : tr('Dobre rzeczy <br>dla siebie.', 'Good things <br>for yourself.')}</p>
@@ -64,11 +75,11 @@ function v2EventRows(list) {
 // clickable through an invisible button stretched over it (it keeps the accessible name and opens the same enquiry form as before). Photos are
 // existing web-sized ones; the details are the example date, the format and the booking status that the old rows already showed.
 const eventPhotos = {
-  'demo-breath': ['/assets/v2/gallery/sesje-meditation.jpg', '/assets/v2/hero-meadow-2.webp', '/assets/v2/gallery/sesje-sofa.jpg'],
+  'demo-breath': ['/assets/v2/gallery/sesje-meditation.webp', '/assets/v2/hero-meadow-2.webp', '/assets/v2/gallery/sesje-sofa.webp'],
   // "Odkryj siebie": three illustrations (the green path through a head, hands holding a glowing sphere, a hand with a lit match). The tall ones are
   // cropped to the stack's landscape-ish box, so each carries the object-position that keeps its subject in view.
-  'demo-discover': [['/assets/v2/gallery/discover-path.jpg', '50% 50%'], ['/assets/v2/gallery/discover-light.jpg', '50% 88%'], ['/assets/v2/gallery/discover-flame.jpg', '50% 19%']],
-  'demo-yoga': ['/assets/joga.jpg', '/assets/v2/gallery/beach-yoga.jpg', '/assets/v2/gallery/meditation.jpg']
+  'demo-discover': [['/assets/v2/gallery/discover-path.webp', '50% 50%'], ['/assets/v2/gallery/discover-light.webp', '50% 88%'], ['/assets/v2/gallery/discover-flame.webp', '50% 19%']],
+  'demo-yoga': ['/assets/joga.webp', '/assets/v2/gallery/beach-yoga.webp', '/assets/v2/gallery/meditation.webp']
 };
 const eventDateParts = d => {
   const parts = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' }).formatToParts(new Date(d + 'T12:00:00+01:00'));
@@ -99,11 +110,11 @@ function textGenerate(text) {
 function homeHeroV2() {
   return `<section class="v2-hero" data-top="#191a0f" aria-labelledby="hero-title">
     <div class="v2-hero-scene">
-      <img class="v2-hero-photo" src="/assets/v2/hero-meadow-empty.webp" width="1536" height="1024" fetchpriority="high" alt="${tr('Agnieszka w białym stroju podczas medytacji na słonecznej łące', 'Agnieszka in white, meditating in a sunlit meadow')}">
-      <img class="v2-hero-layer v2-hero-rear" src="/assets/v2/meadow-transparent-layers/meadow-rear-transparent.png" width="1536" height="1024" fetchpriority="high" alt="" aria-hidden="true">
-      <img class="v2-hero-layer v2-hero-front" src="/assets/v2/meadow-transparent-layers/meadow-foreground-transparent.png" width="1536" height="1024" alt="" aria-hidden="true">
+      <picture class="v2-hero-pic"><source media="(max-width: 600px)" srcset="/assets/v2/hero-meadow-empty-960.webp" type="image/webp"><img class="v2-hero-photo" src="/assets/v2/hero-meadow-empty.webp" width="1536" height="1024" fetchpriority="high" decoding="async" alt="${tr('Agnieszka w białym stroju podczas medytacji na słonecznej łące', 'Agnieszka in white, meditating in a sunlit meadow')}"></picture>
+      <picture class="v2-hero-pic"><source media="(max-width: 600px)" srcset="/assets/v2/meadow-transparent-layers/meadow-rear-transparent-960.webp" type="image/webp"><source srcset="/assets/v2/meadow-transparent-layers/meadow-rear-transparent.webp" type="image/webp"><img class="v2-hero-layer v2-hero-rear" src="/assets/v2/meadow-transparent-layers/meadow-rear-transparent.png" width="1536" height="1024" fetchpriority="high" decoding="async" alt="" aria-hidden="true"></picture>
+      <picture class="v2-hero-pic"><source media="(max-width: 600px)" srcset="/assets/v2/meadow-transparent-layers/meadow-foreground-transparent-960.webp" type="image/webp"><source srcset="/assets/v2/meadow-transparent-layers/meadow-foreground-transparent.webp" type="image/webp"><img class="v2-hero-layer v2-hero-front" src="/assets/v2/meadow-transparent-layers/meadow-foreground-transparent.png" width="1536" height="1024" decoding="async" alt="" aria-hidden="true"></picture>
       <h1 id="hero-title">${textGenerate(tr('Bliskość', 'Within myself'))}</h1>
-      <img class="v2-hero-subject" src="/assets/v2/hero-subject-3.png?rev=20261210-21" width="3072" height="2048" alt="" aria-hidden="true">
+      <picture class="v2-hero-pic"><source media="(max-width: 600px)" srcset="/assets/v2/hero-subject-3-1080.webp?rev=20261211-1" type="image/webp"><source srcset="/assets/v2/hero-subject-3.webp?rev=20261211-1" type="image/webp"><img class="v2-hero-subject" src="/assets/v2/hero-subject-3.png?rev=20261211-1" width="2048" height="1365" fetchpriority="high" decoding="async" alt="" aria-hidden="true"></picture>
     </div>
     <div class="v2-hero-columns">
       <div class="v2-hero-intro">
@@ -120,21 +131,21 @@ function homeHeroV2() {
 
 // Three paragraphs, the copy split only at sentence boundaries: the first is the statement, the other two support it.
 const aboutIntro = () => tr(['Pomagam Ci lepiej zrozumieć swoje emocje, usłyszeć potrzeby i zauważyć sygnały płynące z ciała.', 'Podczas naszych spotkań jest miejsce na rozmowę, ciszę i to, co trudno ubrać w słowa.', 'Wspólnie szukamy sposobu pracy, który będzie dla Ciebie odpowiedni — w Twoim tempie, z szacunkiem do Twoich granic.'], ['I help you better understand your emotions, listen to your needs and notice the signals from your body.', 'In our sessions, there is space for conversation, silence and whatever is hard to put into words.', 'Together, we find a way of working that feels right for you — at your pace, with respect for your boundaries.']);
-const aboutPortrait = (cls = '', loading = 'lazy') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/v2/portrait.png" alt="${tr('Portret Agnieszki w ciepłym świetle', 'A portrait of Agnieszka in warm light')}" width="1086" height="1448" loading="${loading}">`;
-const aboutHands = (cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/v2/gallery/about-hands-frame.jpg" alt="${tr('Dłonie złożone na sercu, biała lniana bluzka i mala z zielonym chwostem', 'Hands resting over the heart, a white linen blouse and mala beads with a green tassel')}" width="1299" height="1546" loading="lazy">`;
+const aboutPortrait = (cls = '', loading = 'lazy') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/v2/portrait.webp" alt="${tr('Portret Agnieszki w ciepłym świetle', 'A portrait of Agnieszka in warm light')}" width="900" height="1200" loading="${loading}" decoding="async">`;
+const aboutHands = (cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/v2/gallery/about-hands-frame.webp" alt="${tr('Dłonie złożone na sercu, biała lniana bluzka i mala z zielonym chwostem', 'Hands resting over the heart, a white linen blouse and mala beads with a green tassel')}" width="1299" height="1546" loading="lazy" decoding="async">`;
 // 13.11.2026: the hands tile became a small auto-advancing gallery. Each pill's fill is a CSS animation;
 // its animationend moves to the next photo, so hover, focus or leaving the viewport simply pause the animation.
 // One markup for every auto-advancing photo slider (the About bento and the Sesje 1:1 section); the controller below is generic.
 const galleryHtml = (slides, cls, label) => `<figure class="${cls} v2-gallery" data-gallery data-index="0" aria-roledescription="${tr('galeria', 'gallery')}" aria-label="${label}">
-        ${slides.map(([src, w, h, key, alt], i) => `<img class="v2-gallery-slide v2-gallery-slide--${key}${i ? '' : ' is-active'}" src="${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy"${i ? ' aria-hidden="true"' : ''}>`).join('')}
+        ${slides.map(([src, w, h, key, alt], i) => { const ws = webpUrl(src); return `<img class="v2-gallery-slide v2-gallery-slide--${key}${i ? '' : ' is-active'}" ${i ? `data-src="${ws}"` : `src="${ws}"`} width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"${i ? ' aria-hidden="true"' : ''}>`; }).join('')}
         <div class="v2-gallery-pills">${slides.map((_, i) => `<button type="button" class="v2-gallery-pill${i ? '' : ' is-active'}" data-gallery-go="${i}" aria-label="${tr('Zdjęcie', 'Photo')} ${i + 1} ${tr('z', 'of')} ${slides.length}"${i ? '' : ' aria-current="true"'}><span><i></i></span></button>`).join('')}</div>
       </figure>`;
 const aboutGallery = () => {
   const slides = [
-    ['/assets/v2/gallery/about-hands-frame.jpg', 1299, 1546, 'hands', tr('Dłonie złożone na sercu, biała lniana bluzka i mala z zielonym chwostem', 'Hands resting over the heart, a white linen blouse and mala beads with a green tassel')],
-    ['/assets/v2/gallery/meditation.jpg', 900, 1125, 'meditation', tr('Agnieszka medytuje na plaży wśród drzew', 'Agnieszka meditating among trees on the beach')],
-    ['/assets/v2/gallery/beach-yoga.jpg', 900, 1125, 'yoga', tr('Agnieszka w pozycji jogi na piaszczystej plaży', 'Agnieszka in a yoga pose on a sandy beach')],
-    ['/assets/v2/gallery/session.jpg', 768, 960, 'session', tr('Rozmowa podczas sesji 1:1 w jasnym gabinecie', 'A conversation during a 1:1 session in a bright room')]
+    ['/assets/v2/gallery/about-hands-frame.webp', 1299, 1546, 'hands', tr('Dłonie złożone na sercu, biała lniana bluzka i mala z zielonym chwostem', 'Hands resting over the heart, a white linen blouse and mala beads with a green tassel')],
+    ['/assets/v2/gallery/meditation.webp', 900, 1125, 'meditation', tr('Agnieszka medytuje na plaży wśród drzew', 'Agnieszka meditating among trees on the beach')],
+    ['/assets/v2/gallery/beach-yoga.webp', 900, 1125, 'yoga', tr('Agnieszka w pozycji jogi na piaszczystej plaży', 'Agnieszka in a yoga pose on a sandy beach')],
+    ['/assets/v2/gallery/session.webp', 768, 960, 'session', tr('Rozmowa podczas sesji 1:1 w jasnym gabinecie', 'A conversation during a 1:1 session in a bright room')]
   ];
   return galleryHtml(slides, 'v2-bento-tile v2-bento-hands', tr('Zdjęcia Agnieszki', 'Photos of Agnieszka'));
 };
@@ -189,8 +200,8 @@ const blogPosts = [
     cat: 'therapy',
     date: '2025-09-12',
     readMin: 18,
-    thumb: '/assets/v2/gallery/blog-mozg-cialo.jpg',
-    photo: { src: '/assets/v2/gallery/sesje-healing-wide.jpg', w: 1800, h: 1200, pos: '50% 42%', pl: 'Praca terapeutyczna w spokojnym gabinecie z misami dźwiękowymi', en: 'Therapeutic work in a calm room with singing bowls' },
+    thumb: '/assets/v2/gallery/blog-mozg-cialo.webp',
+    photo: { src: '/assets/v2/gallery/sesje-healing-wide.webp', w: 1400, h: 933, pos: '50% 42%', pl: 'Praca terapeutyczna w spokojnym gabinecie z misami dźwiękowymi', en: 'Therapeutic work in a calm room with singing bowls' },
     title: {
       pl: 'Mózg, ciało i oddech – integracja Brainspottingu z praktyką jogi',
       en: 'Brain, body and breath — integrating Brainspotting with yoga practice'
@@ -231,7 +242,7 @@ const blogPosts = [
             'Builds inner resources — calm, stability and a sense of grounding.'
           ]
         },
-        photo: { src: '/assets/v2/gallery/sesje-talk.jpg', w: 1800, h: 1200, pos: '50% 38%', pl: 'Spokojna rozmowa podczas sesji 1:1 w gabinecie', en: 'A calm conversation during a 1:1 session' }
+        photo: { src: '/assets/v2/gallery/sesje-talk.webp', w: 1400, h: 933, pos: '50% 38%', pl: 'Spokojna rozmowa podczas sesji 1:1 w gabinecie', en: 'A calm conversation during a 1:1 session' }
       },
       {
         h2: { pl: 'Oddech – most między mózgiem a ciałem', en: 'Breath — a bridge between brain and body' },
@@ -293,8 +304,8 @@ const blogPosts = [
     cat: 'yoga',
     date: '2025-09-12',
     readMin: 7,
-    thumb: '/assets/v2/gallery/blog-medytacja-joga.jpg',
-    photo: { src: '/assets/v2/gallery/warsztaty-goa-meditation.jpg', w: 1500, h: 1250, pos: '50% 42%', pl: 'Agnieszka medytuje na macie wśród zieleni', en: 'Agnieszka meditating on a mat surrounded by greenery' },
+    thumb: '/assets/v2/gallery/blog-medytacja-joga.webp',
+    photo: { src: '/assets/v2/gallery/warsztaty-goa-meditation.webp', w: 1400, h: 1167, pos: '50% 42%', pl: 'Agnieszka medytuje na macie wśród zieleni', en: 'Agnieszka meditating on a mat surrounded by greenery' },
     title: {
       pl: 'Medytacja, joga i terapia – trzy ścieżki do uzdrowienia emocji',
       en: 'Meditation, yoga and therapy — three paths to healing emotions'
@@ -355,8 +366,8 @@ const blogPosts = [
     cat: 'health',
     date: '2025-09-12',
     readMin: 8,
-    thumb: '/assets/v2/gallery/blog-ajurweda.jpg',
-    photo: { src: '/assets/v2/gallery/joga-half-moon.jpg', w: 1500, h: 1248, pos: '50% 35%', pl: 'Agnieszka w pozycji półksiężyca — równowaga i lekkość w ciele', en: 'Agnieszka in half-moon posture — balance and steadiness in the body' },
+    thumb: '/assets/v2/gallery/blog-ajurweda.webp',
+    photo: { src: '/assets/v2/gallery/joga-half-moon.webp', w: 1400, h: 1165, pos: '50% 35%', pl: 'Agnieszka w pozycji półksiężyca — równowaga i lekkość w ciele', en: 'Agnieszka in half-moon posture — balance and steadiness in the body' },
     title: {
       pl: 'Jak wspierać odporność psychiczną i fizyczną dzięki ajurwedzie',
       en: 'How to support mental and physical resilience with Ayurveda'
@@ -475,7 +486,7 @@ function blogPostPage(id) {
   const cat = blogCats.find(c => c.id === post.cat);
   document.title = `${post.title[lang]} — Blog — Agnieszka Feherpataky`;
   const related = blogPosts.filter(p => p.id !== post.id);
-  const body = post.blocks.map(b => `${b.h2 ? `<h2>${b.h2[lang]}</h2>` : ''}${(b.p?.[lang] || []).map(t => `<p>${t}</p>`).join('')}${b.ul ? `<ul>${b.ul[lang].map(item => `<li>${item}</li>`).join('')}</ul>` : ''}${b.photo ? `<figure class="v2-article-figure"><img src="${b.photo.src}" width="${b.photo.w}" height="${b.photo.h}" alt="${esc(b.photo[lang])}" loading="lazy" style="object-position:${b.photo.pos}"></figure>` : ''}`).join('');
+  const body = post.blocks.map(b => `${b.h2 ? `<h2>${b.h2[lang]}</h2>` : ''}${(b.p?.[lang] || []).map(t => `<p>${t}</p>`).join('')}${b.ul ? `<ul>${b.ul[lang].map(item => `<li>${item}</li>`).join('')}</ul>` : ''}${b.photo ? `<figure class="v2-article-figure"><img src="${b.photo.src}" width="${b.photo.w}" height="${b.photo.h}" alt="${esc(b.photo[lang])}" loading="lazy" decoding="async" style="object-position:${b.photo.pos}"></figure>` : ''}`).join('');
   return `<article class="container v2-article" aria-labelledby="article-title">
       <div class="v2-article-head">
         <nav class="breadcrumbs v2-article-crumbs" aria-label="${tr('Ścieżka', 'Breadcrumb')}"><ol><li><a href="/blog/">Blog</a></li><li><a href="/blog/?kategoria=${post.cat}">${cat[lang]}</a></li></ol></nav>
@@ -483,7 +494,7 @@ function blogPostPage(id) {
         <h1 id="article-title">${post.title[lang]}</h1>
         <p class="v2-article-lead">${post.intro[lang]}</p>
       </div>
-      <figure class="v2-article-hero-media"><img src="${post.photo.src}" width="${post.photo.w}" height="${post.photo.h}" alt="${esc(post.photo[lang])}" fetchpriority="high" style="object-position:${post.photo.pos}"></figure>
+      <figure class="v2-article-hero-media"><img src="${post.photo.src}" width="${post.photo.w}" height="${post.photo.h}" alt="${esc(post.photo[lang])}" fetchpriority="high" decoding="async" style="object-position:${post.photo.pos}"></figure>
       <div class="v2-article-body">
         ${body}
         <aside class="v2-article-cta">
@@ -616,10 +627,10 @@ function answerHtml(text) {
 // 18.11.2026: the Sesje 1:1 photo is a four-slide slider like the About bento (web-sized copies in assets/v2/gallery/).
 // 23.11.2026: the slides are now the client's real session shoot (conversation, hands-on work, a koshi chime, singing bowl), JPEG q78-80 (~400-500 KB each, from ~6 MB originals).
 const sessionGallery = () => galleryHtml([
-  ['/assets/v2/gallery/sesje-talk.jpg', 1800, 1200, 'talk', tr('Rozmowa podczas sesji w jasnym gabinecie', 'A conversation during a session in a bright room')],
-  ['/assets/v2/gallery/sesje-healing-wide.jpg', 1800, 1200, 'healing-wide', tr('Praca z dłońmi przy głowie klienta, w tle misy dźwiękowe i kwiaty', 'Hands-on work at the client\'s head, with singing bowls and flowers nearby')],
-  ['/assets/v2/gallery/sesje-bowl.jpg', 1800, 1200, 'bowl', tr('Misa dźwiękowa w dłoniach podczas sesji', 'A singing bowl in hands during a session')],
-  ['/assets/v2/gallery/warsztaty-goa-session.jpg', 1500, 1187, 'goa-session', tr('Rozmowa przy drewnianym stole w tropikalnym ogrodzie z użyciem wskaźnika Brainspotting', 'A 1:1 session at a wooden table in a tropical garden using a Brainspotting pointer')]
+  ['/assets/v2/gallery/sesje-talk.webp', 1400, 933, 'talk', tr('Rozmowa podczas sesji w jasnym gabinecie', 'A conversation during a session in a bright room')],
+  ['/assets/v2/gallery/sesje-healing-wide.webp', 1400, 933, 'healing-wide', tr('Praca z dłońmi przy głowie klienta, w tle misy dźwiękowe i kwiaty', 'Hands-on work at the client\'s head, with singing bowls and flowers nearby')],
+  ['/assets/v2/gallery/sesje-bowl.webp', 1400, 933, 'bowl', tr('Misa dźwiękowa w dłoniach podczas sesji', 'A singing bowl in hands during a session')],
+  ['/assets/v2/gallery/warsztaty-goa-session.webp', 1400, 1108, 'goa-session', tr('Rozmowa przy drewnianym stole w tropikalnym ogrodzie z użyciem wskaźnika Brainspotting', 'A 1:1 session at a wooden table in a tropical garden using a Brainspotting pointer')]
 ], 'v2-session-gallery', tr('Zdjęcia z sesji', 'Photos from sessions'));
 
 function v2Sessions() {
@@ -653,10 +664,10 @@ function v2Sessions() {
 // 23.11.2026: the Studio Jogi slider is the client's yoga shoot (DSC09385, 09351, 09319, 09397). Each photo is cropped on the model (body centred
 // in a 1.2:1 frame) and saved at 1500 px wide, JPEG q80 (~380-500 KB each, from 5-42 MB originals), so object-position stays at the centre.
 const yogaGallery = () => galleryHtml([
-  ['/assets/v2/gallery/joga-gomukhasana.jpg', 1500, 1250, 'gomukhasana', tr('Agnieszka w pozycji jogi, dłonie złożone przed twarzą, na fioletowej macie', 'Agnieszka in a seated yoga pose with hands joined in front of her face, on a purple mat')],
-  ['/assets/v2/gallery/joga-half-moon.jpg', 1500, 1250, 'half-moon', tr('Agnieszka w pozycji półksiężyca w jasnym studio', 'Agnieszka in a half-moon pose in a bright studio')],
-  ['/assets/v2/gallery/joga-side-plank.jpg', 1500, 1250, 'side-plank', tr('Agnieszka w pozycji bocznej deski, portret w żółtym stroju', 'Agnieszka in a side plank, a close portrait in yellow activewear')],
-  ['/assets/v2/gallery/joga-boat.jpg', 1500, 1250, 'boat', tr('Agnieszka w pozycji łodzi na macie, w ciepłym świetle', 'Agnieszka in boat pose on a mat in warm light')]
+  ['/assets/v2/gallery/joga-gomukhasana.webp', 1400, 1167, 'gomukhasana', tr('Agnieszka w pozycji jogi, dłonie złożone przed twarzą, na fioletowej macie', 'Agnieszka in a seated yoga pose with hands joined in front of her face, on a purple mat')],
+  ['/assets/v2/gallery/joga-half-moon.webp', 1400, 1167, 'half-moon', tr('Agnieszka w pozycji półksiężyca w jasnym studio', 'Agnieszka in a half-moon pose in a bright studio')],
+  ['/assets/v2/gallery/joga-side-plank.webp', 1400, 1167, 'side-plank', tr('Agnieszka w pozycji bocznej deski, portret w żółtym stroju', 'Agnieszka in a side plank, a close portrait in yellow activewear')],
+  ['/assets/v2/gallery/joga-boat.webp', 1400, 1167, 'boat', tr('Agnieszka w pozycji łodzi na macie, w ciepłym świetle', 'Agnieszka in boat pose on a mat in warm light')]
 ], 'v2-session-gallery', tr('Zdjęcia z praktyk jogi', 'Photos from yoga practices'));
 
 function v2Yoga() {
@@ -677,7 +688,7 @@ function v2Yoga() {
 
 function v2Upcoming() {
   // 19.11.2026: a full-width floral divider frames the section above and below (it sits outside the container so it runs edge to edge; the same strip, mirrored underneath so the dots face the content both times).
-  const divider = pos => `<div class="v2-divider v2-divider--${pos}" aria-hidden="true"><img src="/assets/v2/ornaments/floral-divider.svg" alt="" width="1571" height="80"></div>`;
+  const divider = pos => `<div class="v2-divider v2-divider--${pos}" aria-hidden="true"><img src="/assets/v2/ornaments/floral-divider.svg" alt="" width="1571" height="80" loading="lazy" decoding="async"></div>`;
   return `${divider('top')}<section id="najblizsze" class="v2-section v2-container v2-upcoming">
     <div class="v2-section-top"><h2>${tr('Najbliższe wydarzenia', 'Upcoming events')}</h2><p>${tr('Najbliższe wydarzenia z kalendarza.<br>W prototypie — przykładowe dane w miejscu wtyczki.', 'Upcoming events from the calendar.<br>In this prototype, example data stands in for the calendar plugin.')}</p></div>
     <div class="v2-event-cards">${v2EventCards(events.filter(e => e.status !== 'ended'))}</div>
@@ -691,9 +702,9 @@ function v2Upcoming() {
 // 23.11.2026: the Warsztaty slider is the client's Goa shoot (SLK59081, SLK59346, SLK59383, "sample edit-2"), each cropped on the model to ~1.2:1
 // and saved at 1500 px wide, JPEG q80 (~210-510 KB, from 1-17 MB originals).
 const workshopGallery = () => galleryHtml([
-  ['/assets/v2/gallery/warsztaty-goa-meditation.jpg', 1500, 1250, 'goa-meditation', tr('Agnieszka medytuje na macie wśród drzew nad morzem', 'Agnieszka meditating on a mat among trees by the sea')],
-  ['/assets/v2/gallery/warsztaty-goa-twirl.jpg', 1500, 1250, 'goa-twirl', tr('Agnieszka w białej sukience tańczy na plaży', 'Agnieszka in a white dress twirling on the beach')],
-  ['/assets/v2/gallery/warsztaty-goa-warrior.jpg', 1500, 1251, 'goa-warrior', tr('Agnieszka w głębokim przysiadzie na plaży o zachodzie słońca', 'Agnieszka in a deep squat on the beach at sunset')]
+  ['/assets/v2/gallery/warsztaty-goa-meditation.webp', 1400, 1167, 'goa-meditation', tr('Agnieszka medytuje na macie wśród drzew nad morzem', 'Agnieszka meditating on a mat among trees by the sea')],
+  ['/assets/v2/gallery/warsztaty-goa-twirl.webp', 1400, 1167, 'goa-twirl', tr('Agnieszka w białej sukience tańczy na plaży', 'Agnieszka in a white dress twirling on the beach')],
+  ['/assets/v2/gallery/warsztaty-goa-warrior.webp', 1400, 1168, 'goa-warrior', tr('Agnieszka w głębokim przysiadzie na plaży o zachodzie słońca', 'Agnieszka in a deep squat on the beach at sunset')]
 ], 'v2-session-gallery', tr('Zdjęcia z warsztatów i praktyk', 'Photos from workshops and practices'));
 
 function v2Workshops() {
@@ -1226,9 +1237,17 @@ document.addEventListener('click', e => {
 })();
 
 (function aboutGalleryControl() {
+  const hydrate = el => {
+    if (el && !el.getAttribute('src') && el.dataset.src) {
+      el.src = el.dataset.src;
+      delete el.dataset.src;
+    }
+  };
   const show = (g, n) => {
     const slides = g.querySelectorAll('.v2-gallery-slide'), pills = g.querySelectorAll('.v2-gallery-pill');
     const i = (n + slides.length) % slides.length;
+    hydrate(slides[i]);
+    if (!lowDataConnection()) hydrate(slides[(i + 1) % slides.length]);
     slides.forEach((el, k) => { el.classList.toggle('is-active', k === i); k === i ? el.removeAttribute('aria-hidden') : el.setAttribute('aria-hidden', 'true'); });
     pills.forEach((el, k) => { el.classList.toggle('is-active', k === i); k === i ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current'); });
     g.dataset.index = i;
@@ -1248,7 +1267,14 @@ document.addEventListener('click', e => {
     if (+b.dataset.galleryGo !== +g.dataset.index) show(g, +b.dataset.galleryGo);
   });
   // Pause while the gallery is off-screen; galleries are observed the first time their progress animation starts.
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(list => list.forEach(en => en.target.classList.toggle('is-offscreen', !en.isIntersecting)), { threshold: 0.2 }) : null;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(list => list.forEach(en => {
+    en.target.classList.toggle('is-offscreen', !en.isIntersecting);
+    if (en.isIntersecting && !lowDataConnection()) {
+      const slides = en.target.querySelectorAll('.v2-gallery-slide');
+      const idx = Number(en.target.dataset.index || 0);
+      hydrate(slides[(idx + 1) % slides.length]);
+    }
+  }), { threshold: 0.2 }) : null;
   const seen = new WeakSet();
   document.addEventListener('animationstart', e => {
     if (e.animationName !== 'v2-gallery-progress' || !io) return;
