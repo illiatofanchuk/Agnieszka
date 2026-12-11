@@ -485,6 +485,7 @@ function blogPostPage(id) {
   }
   const cat = blogCats.find(c => c.id === post.cat);
   document.title = `${post.title[lang]} — Blog — Agnieszka Feherpataky`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', post.excerpt[lang]);
   const related = blogPosts.filter(p => p.id !== post.id);
   const body = post.blocks.map(b => `${b.h2 ? `<h2>${b.h2[lang]}</h2>` : ''}${(b.p?.[lang] || []).map(t => `<p>${t}</p>`).join('')}${b.ul ? `<ul>${b.ul[lang].map(item => `<li>${item}</li>`).join('')}</ul>` : ''}${b.photo ? `<figure class="v2-article-figure"><img src="${b.photo.src}" width="${b.photo.w}" height="${b.photo.h}" alt="${esc(b.photo[lang])}" loading="lazy" decoding="async" style="object-position:${b.photo.pos}"></figure>` : ''}`).join('');
   return `<article class="container v2-article" aria-labelledby="article-title">
