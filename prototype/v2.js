@@ -19,10 +19,12 @@ const isHomePath = () => location.pathname === '/' || location.pathname === '/in
 const homeHref = id => (isHomePath() ? '' : '/') + '#' + id;
 const navCurrent = path => location.pathname.startsWith(path) ? ' aria-current="page"' : '';
 
+const brandLogoSvg = '<svg class="brand-logo" viewBox="0 0 247.9 247.9" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="brand-logo-bg" d="M122.65,2.72C189.62,2.00 244.50,55.73 245.20,122.71C245.90,189.70 192.17,244.57 125.19,245.26C58.24,245.94 3.41,192.22 2.70,125.26C2.00,58.30 55.69,3.44 122.65,2.72Z"/><path class="brand-logo-mark" d="M119.53,38.26C123.25,38.10 125.96,38.87 128.86,41.32C137.45,48.56 134.45,61.64 129.72,70.19C128.61,72.20 127.00,74.17 125.54,75.91C131.43,80.67 139.22,86.46 144.66,91.45C148.96,87.96 153.45,85.02 158.74,83.21C168.06,80.02 176.22,84.25 179.04,93.73C181.93,103.43 179.47,111.93 174.98,120.59C176.62,122.28 178.29,124.57 179.69,126.45C187.12,136.81 194.62,150.45 183.87,161.36C174.77,170.58 164.82,167.26 155.32,160.53C152.86,158.79 149.88,156.41 147.74,154.20C139.42,163.58 132.64,171.43 125.08,181.49C129.10,187.39 133.61,194.64 134.82,201.80C136.15,209.67 131.31,215.62 123.50,216.72C119.41,217.20 115.28,216.24 111.83,213.99C99.18,205.66 110.87,190.25 116.72,181.48C112.40,175.77 108.57,171.05 103.75,165.72C101.42,163.15 97.96,159.91 95.87,157.42C86.88,163.32 72.75,170.99 62.55,163.83C59.21,161.48 56.97,157.88 56.32,153.84C54.86,145.26 60.69,135.87 65.49,129.14C61.00,123.76 57.93,118.89 55.72,112.12C52.72,102.89 55.30,91.90 65.75,89.23C76.45,86.50 87.58,89.92 97.02,95.12C103.38,88.88 109.72,82.84 115.95,76.43C111.13,71.65 106.03,65.95 105.10,58.96C104.40,53.83 105.79,48.63 108.97,44.54C111.71,40.97 115.07,38.83 119.53,38.26ZM97.77,103.87C101.08,105.08 115.64,120.20 118.32,123.43C117.01,124.86 114.82,127.96 113.51,129.66C109.57,134.84 105.30,139.76 100.73,144.39C99.44,145.68 97.99,147.24 96.52,148.26C96.10,148.26 96.01,148.04 95.59,147.68C92.68,144.95 89.73,142.26 86.73,139.61C82.55,135.94 78.49,132.53 74.50,128.64C81.75,119.70 89.67,111.98 97.77,103.87ZM123.02,128.53C123.67,128.88 127.37,132.99 128.06,133.73C132.97,138.96 137.65,144.49 142.76,149.52C135.07,157.86 127.78,166.55 120.92,175.58C120.46,175.28 116.17,169.56 115.45,168.69C110.95,163.33 106.23,158.16 101.30,153.20C103.59,151.41 106.16,148.75 108.18,146.62C113.54,140.94 118.32,134.76 123.02,128.53ZM144.91,100.57C145.90,101.27 148.72,103.91 149.81,104.89C153.73,108.37 157.53,111.97 161.20,115.70C162.93,117.45 164.97,119.46 166.53,121.33C160.68,129.79 154.90,136.02 148.06,143.62L147.41,144.38C144.68,141.89 141.29,138.04 138.76,135.25C134.98,131.04 131.11,126.90 127.14,122.86C133.04,115.08 137.94,107.65 144.91,100.57ZM121.02,81.02C126.89,86.03 133.63,91.20 139.70,96.14C135.87,99.57 132.14,104.83 128.94,108.87C127.97,110.10 122.97,117.17 122.37,117.57L122.15,117.36C115.58,110.51 110.64,104.79 102.86,99.01C109.00,93.05 115.10,87.22 121.02,81.02ZM171.13,126.73C171.46,126.90 172.54,128.32 172.81,128.68C175.83,132.72 178.65,136.76 180.62,141.44C182.39,145.66 183.56,150.78 180.53,154.74C179.17,156.52 176.81,158.84 174.68,159.65C171.51,160.87 168.23,159.83 165.28,158.52C160.35,156.20 156.37,152.65 152.24,149.22C158.67,142.24 165.75,134.46 171.13,126.73ZM70.70,95.27C77.02,94.30 86.26,97.05 91.86,100.09C86.29,105.49 80.88,111.05 75.64,116.77C73.62,119.01 71.65,121.29 69.74,123.62C69.39,123.05 68.95,122.53 68.52,121.95C64.20,116.10 58.32,105.56 63.24,98.57C64.82,96.33 68.10,95.54 70.70,95.27ZM70.20,134.23C70.61,134.39 73.98,137.56 74.60,138.11L90.78,152.58C87.34,154.72 85.01,156.04 81.33,157.67C77.10,159.36 70.94,161.18 66.83,158.44C58.04,152.57 66.29,140.29 70.20,134.23ZM163.46,89.07C172.08,88.35 173.78,97.52 173.30,104.16C173.01,108.16 171.66,111.43 170.16,115.08C168.58,113.39 166.96,111.73 165.32,110.11C160.31,105.06 155.32,100.58 149.99,95.91C154.36,92.91 158.00,90.10 163.46,89.07ZM119.43,45.17C119.70,45.14 119.96,45.11 120.23,45.10C127.00,44.75 128.34,53.22 127.00,58.16C125.62,63.22 124.26,67.22 120.56,71.10L120.30,71.03C114.10,64.95 107.98,57.03 114.57,48.54C115.86,46.88 117.40,45.77 119.43,45.17ZM120.84,187.65C121.59,188.19 124.02,192.72 124.57,193.75C128.00,200.17 132.07,210.21 120.25,209.97C106.12,207.49 116.54,194.35 120.84,187.65Z" fill-rule="evenodd"/></svg>';
+
 function headerV2() {
   return `<a class="skip" href="#main">${tr('Przejdź do treści', 'Skip to content')}</a>
   <header class="site-header v2-header">
-    <a class="brand" href="/">Agnieszka Feherpataky</a>
+    <a class="brand" href="/">${brandLogoSvg}<span>Agnieszka Feherpataky</span></a>
     <nav class="nav-links" aria-label="${tr('Menu główne', 'Main menu')}">
       <a href="/o-mnie/"${navCurrent('/o-mnie')}>${tr('O mnie', 'About me')}</a>
       <a href="${homeHref('sesje')}">${tr('Sesje 1:1', '1:1 sessions')}</a>
@@ -30,6 +32,7 @@ function headerV2() {
       <a href="/warsztaty/"${navCurrent('/warsztaty')}>${tr('Warsztaty', 'Workshops')}</a>
       <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a>
       <a href="/blog/"${navCurrent('/blog')}>Blog</a>
+      <a href="${homeHref('wdziecznosc')}">${tr('Opinie', 'Testimonials')}</a>
     </nav>
     <button class="language" data-language aria-label="${tr('Zmień język na angielski', 'Switch language to Polish')}">${lang === 'pl' ? 'PL / EN' : 'EN / PL'}</button>
     <div class="nav-actions">
@@ -41,7 +44,7 @@ function headerV2() {
   <nav class="mobile-nav" aria-label="${tr('Menu mobilne', 'Mobile menu')}">
     <a href="/o-mnie/"${navCurrent('/o-mnie')}>${tr('O mnie', 'About me')}</a><a href="${homeHref('sesje')}">${tr('Sesje 1:1', '1:1 sessions')}</a>
     <a href="${homeHref('joga')}">${tr('Studio Jogi', 'Studio Jogi')}</a><a href="/warsztaty/"${navCurrent('/warsztaty')}>${tr('Warsztaty', 'Workshops')}</a>
-    <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a><a href="/blog/"${navCurrent('/blog')}>Blog</a><a href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a>
+    <a href="/sklep/"${navCurrent('/sklep')}>${tr('Sklep', 'Shop')}</a><a href="/blog/"${navCurrent('/blog')}>Blog</a><a href="${homeHref('wdziecznosc')}">${tr('Opinie', 'Testimonials')}</a><a href="${homeHref('najblizsze')}" data-scroll-events>${tr('Najbliższe wydarzenia', 'Upcoming events')}</a>
     <button class="button" data-book="session">${tr('Umów sesję', 'Book a session')}</button>
   </nav>`;
 }
@@ -130,7 +133,7 @@ function homeHeroV2() {
 }
 
 // Three paragraphs, the copy split only at sentence boundaries: the first is the statement, the other two support it.
-const aboutIntro = () => tr(['Pomagam Ci lepiej zrozumieć swoje emocje, usłyszeć potrzeby i zauważyć sygnały płynące z ciała.', 'Podczas naszych spotkań jest miejsce na rozmowę, ciszę i to, co trudno ubrać w słowa.', 'Wspólnie szukamy sposobu pracy, który będzie dla Ciebie odpowiedni — w Twoim tempie, z szacunkiem do Twoich granic.'], ['I help you better understand your emotions, listen to your needs and notice the signals from your body.', 'In our sessions, there is space for conversation, silence and whatever is hard to put into words.', 'Together, we find a way of working that feels right for you — at your pace, with respect for your boundaries.']);
+const aboutIntro = () => tr(['Pomagam Ci lepiej zrozumieć swoje emocje, usłyszeć potrzeby i zauważyć sygnały płynące z ciała.', 'Prowadzę w uzdrawianiu podświadomości. Wspieram Cię w pełni, łącząc naukę i świadomość jako Terapeutka Brainspotting, Nauczycielka Jogi, Medytacji i Ajurwedy.'], ['I help you better understand your emotions, listen to your needs and notice the signals from your body.', 'I guide you in healing the subconscious. I support you wholeheartedly, bridging science and consciousness as a Brainspotting Therapist and a Teacher of Yoga, Meditation and Ayurveda.']);
 const aboutPortrait = (cls = '', loading = 'lazy') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/v2/portrait.webp" alt="${tr('Portret Agnieszki w ciepłym świetle', 'A portrait of Agnieszka in warm light')}" width="900" height="1200" loading="${loading}" decoding="async">`;
 const aboutHands = (cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/v2/gallery/about-hands-frame.webp" alt="${tr('Dłonie złożone na sercu, biała lniana bluzka i mala z zielonym chwostem', 'Hands resting over the heart, a white linen blouse and mala beads with a green tassel')}" width="1299" height="1546" loading="lazy" decoding="async">`;
 // 13.11.2026: the hands tile became a small auto-advancing gallery. Each pill's fill is a CSS animation;
@@ -161,12 +164,12 @@ const aboutPractices = () => `<nav class="v2-practices" aria-label="${tr('Formy 
 function v2About() {
   return `<section id="o-mnie" class="v2-section v2-container v2-about" aria-label="${tr('O mnie', 'About me')}">
     <div class="v2-bento">
-      <div class="v2-bento-tile v2-bento-title"><h2>${tr('Bliżej siebie.<br>Bliżej życia.', 'Closer to yourself.<br>Closer to life.')}</h2><p>${tr('Sesje Brainspotting, Chakra Healing,<br>Ajurweda, Joga Kundalini, Medytacja i Warsztaty.<br>W jednym miejscu, w Twoim tempie.', 'Brainspotting, Chakra Healing, Ayurveda,<br>Kundalini Yoga, Meditation and Workshops.<br>In one place, at your pace.')}</p></div>
+      <div class="v2-bento-tile v2-bento-title"><h2>${tr('Bliżej siebie.<br>Bliżej życia.', 'Closer to yourself.<br>Closer to life.')}</h2><p>${tr('Sesje Brainspotting, Chakra Healing,<br>Ajurweda, Joga Kundalini, Medytacja i Warsztaty.<br>W jednym miejscu, w Twoim tempie.', 'Brainspotting, Chakra Healing, Ayurveda,<br>Kundalini Yoga, Meditation and Workshops.<br>In one place, at your pace.')}</p><svg class="v2-bento-title-mark" viewBox="0 0 143.9 181.1" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M67.81,1.16C71.54,1.00 74.24,1.77 77.14,4.22C85.73,11.46 82.74,24.54 78.00,33.08C76.89,35.10 75.28,37.07 73.82,38.81C79.71,43.57 87.50,49.36 92.95,54.34C97.24,50.86 101.73,47.92 107.02,46.11C116.35,42.92 124.50,47.15 127.32,56.63C130.22,66.33 127.75,74.83 123.26,83.49C124.90,85.18 126.57,87.47 127.97,89.35C135.40,99.71 142.91,113.35 132.15,124.25C123.05,133.48 113.10,130.16 103.60,123.43C101.15,121.69 98.17,119.31 96.02,117.10C87.71,126.48 80.92,134.33 73.36,144.39C77.38,150.29 81.89,157.54 83.10,164.70C84.43,172.57 79.60,178.52 71.78,179.61C67.69,180.10 63.56,179.14 60.11,176.89C47.46,168.56 59.15,153.14 65.00,144.38C60.68,138.67 56.86,133.95 52.04,128.62C49.71,126.05 46.24,122.80 44.16,120.32C35.16,126.22 21.03,133.89 10.83,126.73C7.50,124.38 5.25,120.78 4.60,116.74C3.14,108.16 8.97,98.77 13.77,92.04C9.28,86.66 6.21,81.79 4.00,75.02C1.00,65.79 3.59,54.80 14.03,52.13C24.74,49.39 35.86,52.82 45.30,58.02C51.66,51.78 58.01,45.74 64.23,39.33C59.42,34.55 54.32,28.85 53.38,21.85C52.68,16.73 54.08,11.53 57.25,7.44C59.99,3.87 63.35,1.72 67.81,1.16ZM69.12,150.55C64.83,157.25 54.40,170.39 68.54,172.87C80.35,173.11 76.29,163.07 72.86,156.65C72.31,155.62 69.87,151.09 69.12,150.55ZM71.30,91.43C66.60,97.66 61.83,103.84 56.46,109.52C54.45,111.65 51.88,114.31 49.58,116.10C54.51,121.06 59.24,126.23 63.73,131.59C64.46,132.46 68.75,138.18 69.21,138.48C76.06,129.45 83.35,120.75 91.04,112.42C85.93,107.39 81.25,101.86 76.34,96.62C75.65,95.88 71.96,91.77 71.30,91.43ZM119.41,89.63C114.03,97.36 106.95,105.14 100.52,112.12C104.65,115.55 108.63,119.10 113.57,121.42C116.51,122.73 119.80,123.77 122.96,122.55C125.09,121.74 127.45,119.42 128.81,117.64C131.84,113.67 130.67,108.56 128.90,104.34C126.94,99.66 124.11,95.62 121.09,91.58C120.82,91.22 119.74,89.80 119.41,89.63ZM18.49,97.13C14.57,103.19 6.32,115.47 15.11,121.34C19.22,124.08 25.38,122.26 29.61,120.57C33.30,118.94 35.62,117.62 39.06,115.48L22.88,101.01C22.26,100.46 18.89,97.29 18.49,97.13ZM46.06,66.77C37.96,74.88 30.03,82.60 22.78,91.54C26.77,95.42 30.84,98.84 35.02,102.51C38.01,105.16 40.96,107.85 43.87,110.58C44.29,110.94 44.38,111.16 44.80,111.16C46.27,110.13 47.72,108.58 49.01,107.28C53.59,102.66 57.86,97.74 61.79,92.56C63.10,90.86 65.29,87.76 66.61,86.33C63.92,83.10 49.37,67.98 46.06,66.77ZM93.19,63.47C86.22,70.55 81.32,77.97 75.42,85.76C79.39,89.80 83.26,93.94 87.04,98.15C89.57,100.94 92.96,104.79 95.69,107.28L96.34,106.51C103.18,98.92 108.96,92.69 114.81,84.23C113.26,82.36 111.22,80.35 109.49,78.60C105.81,74.87 102.01,71.27 98.10,67.79C97.00,66.81 94.18,64.17 93.19,63.47ZM40.14,62.99C34.54,59.95 25.30,57.20 18.98,58.17C16.38,58.44 13.11,59.23 11.53,61.47C6.61,68.46 12.48,79.00 16.81,84.85C17.23,85.43 17.67,85.95 18.02,86.52C19.94,84.19 21.91,81.90 23.93,79.67C29.16,73.95 34.57,68.39 40.14,62.99ZM69.30,43.92C63.38,50.12 57.28,55.95 51.14,61.91C58.92,67.69 63.86,73.41 70.43,80.26L70.65,80.47C71.25,80.07 76.25,73.00 77.23,71.77C80.43,67.73 84.16,62.47 87.98,59.04C81.91,54.10 75.17,48.92 69.30,43.92ZM121.59,67.06C122.06,60.42 120.36,51.25 111.74,51.97C106.28,53.00 102.64,55.81 98.27,58.80C103.61,63.48 108.60,67.96 113.60,73.00C115.25,74.63 116.86,76.29 118.44,77.98C119.94,74.33 121.30,71.06 121.59,67.06ZM68.51,7.99C68.25,8.01 67.98,8.04 67.72,8.07C65.68,8.66 64.14,9.78 62.85,11.44C56.26,19.93 62.38,27.85 68.58,33.93L68.85,33.99C72.54,30.12 73.91,26.12 75.28,21.06C76.62,16.12 75.28,7.65 68.51,7.99Z" fill="currentColor" fill-rule="evenodd"/></svg></div>
       <figure class="v2-bento-tile v2-bento-portrait">${aboutPortrait()}</figure>
-      <div class="v2-bento-tile v2-bento-intro"><div class="v2-bento-intro-head"><p class="v2-bento-lead">Agnieszka Feherpataky</p><img class="v2-bento-intro-mark" src="/assets/v2/icons/intro-mark.svg" alt="" width="57" height="64" loading="lazy"></div>${aboutIntro().map((t, i) => `<p${i ? '' : ' class="v2-bento-statement"'}>${t}</p>`).join('')}<a class="text-link v2-bento-more" href="/o-mnie/">${tr('Autentyczna droga i kwalifikacje', 'Authentic path & qualifications')}${arrow}</a></div>
+      <div class="v2-bento-tile v2-bento-intro"><div class="v2-bento-intro-head"><p class="v2-bento-lead">Agnieszka Feherpataky</p><img class="v2-bento-intro-mark" src="/assets/v2/icons/intro-mark.svg" alt="" width="57" height="64" loading="lazy"></div>${aboutIntro().map((t, i) => `<p${i ? '' : ' class="v2-bento-statement"'}>${t}</p>`).join('')}<a class="text-link v2-bento-more" href="/o-mnie/">${tr('Więcej o mojej drodze i kwalifikacjach', 'More about my path and qualifications')}${arrow}</a></div>
       ${aboutGallery()}
       <div class="v2-bento-tile v2-bento-words"><span class="v2-bento-flower" aria-hidden="true"><img src="/assets/v2/ornaments/botanical-flower.svg" alt="" width="1059" height="1054" loading="lazy"></span><p>${tr('Ciało<i>.</i><br>Emocje<i>.</i><br>Uważność<i>.</i>', 'Body<i>.</i><br>Emotions<i>.</i><br>Mindfulness<i>.</i>')}</p></div>
-      <div class="v2-bento-tile v2-bento-practices"><h3>${tr('Jak możemy pracować', 'How we can work together')}</h3>${aboutPractices()}</div>
+      <div class="v2-bento-tile v2-bento-practices">${aboutPractices()}</div>
     </div>
   </section>`;
 }
@@ -746,8 +749,19 @@ function v2Shop() {
   </section>`;
 }
 
+// Single source of truth for testimonial categories (`reviewCats`).
+// Each entry in `v2Testimonials` accepts `cat: 'sessions' | 'yoga' | 'workshops' | 'retreat'` (or an array of IDs).
+const reviewCats = [
+  { id: 'all', pl: 'Wszystkie', en: 'All' },
+  { id: 'sessions', pl: 'Sesje', en: 'Sessions' },
+  { id: 'yoga', pl: 'Yoga i Medytacja', en: 'Yoga & Meditation' },
+  { id: 'workshops', pl: 'Warsztaty', en: 'Workshops' },
+  { id: 'retreat', pl: 'Retreat Bali, India', en: 'Retreat Bali, India' }
+];
+
 const v2Testimonials = [
   {
+    cat: 'sessions',
     initials: 'KM',
     author: 'Katarzyna M.',
     service: { pl: 'Brainspotting', en: 'Brainspotting' },
@@ -761,6 +775,7 @@ const v2Testimonials = [
     }
   },
   {
+    cat: 'yoga',
     initials: 'MK',
     author: 'Michał K.',
     service: { pl: 'Studio Jogi', en: 'Studio Jogi' },
@@ -775,6 +790,7 @@ const v2Testimonials = [
     }
   },
   {
+    cat: 'workshops',
     initials: 'AS',
     author: 'Anna S.',
     service: { pl: 'Warsztaty', en: 'Workshops' },
@@ -788,6 +804,7 @@ const v2Testimonials = [
     }
   },
   {
+    cat: 'sessions',
     initials: 'TW',
     author: 'Tomasz W.',
     service: { pl: 'Sesje 1:1', en: '1:1 sessions' },
@@ -802,6 +819,7 @@ const v2Testimonials = [
     }
   },
   {
+    cat: 'sessions',
     initials: 'EN',
     author: 'Ewa N.',
     service: { pl: 'Brainspotting', en: 'Brainspotting' },
@@ -815,6 +833,7 @@ const v2Testimonials = [
     }
   },
   {
+    cat: 'yoga',
     initials: 'PZ',
     author: 'Piotr Z.',
     service: { pl: 'Studio Jogi', en: 'Studio Jogi' },
@@ -848,32 +867,48 @@ const reviewCardHtml = (item, i) => {
 </article>`;
 };
 
-const reviewPageHtml = page => {
-  const start = page * 2;
-  return v2Testimonials.slice(start, start + 2).map((item, k) => reviewCardHtml(item, start + k)).join('');
-};
+const reviewMatches = (item, cat) => cat === 'all' || (Array.isArray(item.cat) ? item.cat.includes(cat) : item.cat === cat);
+const filteredReviews = (cat = 'all') => v2Testimonials.filter(item => reviewMatches(item, cat));
 
-function v2Reviews() {
+const reviewStageHtml = (cat = 'all') => {
+  const items = filteredReviews(cat);
+  if (!items.length) {
+    const activeCat = reviewCats.find(c => c.id === cat);
+    const plName = activeCat ? activeCat.pl : '';
+    const enName = activeCat ? activeCat.en : '';
+    return `<div class="v2-review-empty">
+      <p class="v2-review-empty-lead">${tr(`Wkrótce pojawią się tu słowa uczestniczek z kategorii „${plName}”.`, `Testimonials for “${enName}” will appear here soon.`)}</p>
+      <p class="v2-review-empty-sub">${tr('Zbieramy i porządkujemy historie spotkań, aby podzielić się nimi w tym miejscu.', 'Participant reflections are being curated to be shared in this space.')}</p>
+    </div>`;
+  }
   const chevL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
   const chevR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
-  const pages = Math.ceil(v2Testimonials.length / 2);
-  return `<section id="wdziecznosc" class="v2-section v2-container v2-reviews" aria-labelledby="reviews-title">
-    <div class="v2-section-top">
-      <h2 id="reviews-title">${tr('Słowa wdzięczności', 'Words of gratitude')}</h2>
-    </div>
-    <div class="v2-reviews-stage" data-reviews data-active="0" style="--review-page:0">
-      <div class="v2-reviews-viewport">
-        <div class="v2-reviews-pages" aria-live="polite">
-          ${Array.from({ length: pages }, (_, p) => `<div class="v2-review-grid${p ? '' : ' is-active'}" data-review-page="${p}"${p ? ' aria-hidden="true"' : ''}>${reviewPageHtml(p)}</div>`).join('')}
-        </div>
-      </div>
-      <div class="v2-review-nav">
+  const pages = Math.ceil(items.length / 2);
+  const pageHtml = page => items.slice(page * 2, page * 2 + 2).map((item, k) => reviewCardHtml(item, page * 2 + k)).join('');
+  const navHtml = pages > 1 ? `<div class="v2-review-nav">
         <button type="button" class="v2-review-btn" data-review-prev aria-label="${tr('Poprzednie opinie', 'Previous reviews')}">${chevL}</button>
         <div class="v2-review-dots" role="tablist" aria-label="${tr('Wybierz zestaw opinii', 'Choose a review set')}">
           ${Array.from({ length: pages }, (_, i) => `<button type="button" class="v2-review-dot${i ? '' : ' is-active'}" data-review-go="${i}" role="tab" aria-selected="${!i}" aria-label="${tr('Opinie', 'Reviews')} ${i + 1} ${tr('z', 'of')} ${pages}"><span class="v2-dot-ripple" aria-hidden="true"></span></button>`).join('')}
         </div>
         <button type="button" class="v2-review-btn" data-review-next aria-label="${tr('Następne opinie', 'Next reviews')}">${chevR}</button>
+      </div>` : '';
+  return `<div class="v2-reviews-viewport">
+        <div class="v2-reviews-pages" aria-live="polite">
+          ${Array.from({ length: pages }, (_, p) => `<div class="v2-review-grid${p ? '' : ' is-active'}" data-review-page="${p}"${p ? ' aria-hidden="true"' : ''}>${pageHtml(p)}</div>`).join('')}
+        </div>
+      </div>${navHtml}`;
+};
+
+function v2Reviews() {
+  return `<section id="wdziecznosc" class="v2-section v2-container v2-reviews" aria-labelledby="reviews-title">
+    <div class="v2-section-top v2-reviews-top">
+      <h2 id="reviews-title">${tr('Słowa wdzięczności', 'Words of gratitude')}</h2>
+      <div class="v2-reviews-toolbar">
+        <div class="filter-row" role="group" aria-label="${tr('Kategorie opinii', 'Testimonial categories')}">${reviewCats.map(c => `<button type="button" class="filter ${c.id === 'all' ? 'active' : ''}" data-review-filter="${c.id}" aria-pressed="${c.id === 'all'}">${c[lang]}</button>`).join('')}</div>
       </div>
+    </div>
+    <div class="v2-reviews-stage" data-reviews data-review-cat="all" data-active="0" style="--review-page:0">
+      ${reviewStageHtml('all')}
     </div>
   </section>`;
 }
@@ -1647,6 +1682,24 @@ document.addEventListener('click', e => {
     });
   };
   document.addEventListener('click', e => {
+    const filterBtn = e.target.closest('[data-review-filter]');
+    if (filterBtn) {
+      const section = filterBtn.closest('.v2-reviews');
+      const stage = section?.querySelector('[data-reviews]');
+      if (!section || !stage) return;
+      const cat = filterBtn.dataset.reviewFilter || 'all';
+      if (stage.dataset.reviewCat === cat) return;
+      section.querySelectorAll('[data-review-filter]').forEach(b => {
+        const on = b === filterBtn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      stage.dataset.reviewCat = cat;
+      stage.dataset.active = '0';
+      stage.style.setProperty('--review-page', '0');
+      stage.innerHTML = reviewStageHtml(cat);
+      return;
+    }
     const btn = e.target.closest('[data-review-go], [data-review-prev], [data-review-next]');
     if (!btn) return;
     const stage = btn.closest('[data-reviews]');
