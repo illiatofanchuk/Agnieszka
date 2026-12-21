@@ -913,10 +913,33 @@ function v2Reviews() {
   </section>`;
 }
 
+function v2Subscribe() {
+  return `<section id="newsletter" class="v2-subscribe" aria-labelledby="subscribe-title">
+    <img class="v2-subscribe-art v2-subscribe-art--left" src="/assets/v2/ornaments/subscribe-botanical-left.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="v2-subscribe-art v2-subscribe-art--right" src="/assets/v2/ornaments/subscribe-botanical-right.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <div class="v2-container">
+      <div class="v2-subscribe-inner">
+      <h2 id="subscribe-title">${tr('Dołącz do listy Agnieszki.', 'Join Agnieszka mailing list.')}</h2>
+      <p class="v2-subscribe-lead">${tr('Otrzymuj spokojne refleksje o oddechu, uważności oraz informacje o nadchodzących warsztatach — tylko wtedy, gdy naprawdę jest czym się podzielić.', 'Receive gentle reflections on breath, awareness and upcoming workshops — only when there is something meaningful to share.')}</p>
+      <form class="v2-subscribe-form" id="subscribe-form" novalidate>
+        <div class="v2-subscribe-field">
+          <label class="visually-hidden" for="subscribe-email">${tr('Adres e-mail', 'Email address')}</label>
+          <input id="subscribe-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="${tr('Twój adres e-mail', 'Your email address')}" aria-describedby="subscribe-error">
+          <button type="submit" class="button v2-subscribe-btn" disabled>${tr('Zapisz się', 'Subscribe')}<span class="arrow">${arrow}</span></button>
+        </div>
+        <p class="field-error v2-subscribe-error" id="subscribe-error" hidden></p>
+      </form>
+      <p class="v2-subscribe-status" id="subscribe-status" role="status" hidden>${tr('Dziękuję — Twój adres został zapisany. Do usłyszenia wkrótce.', 'Thank you — you’re on the list. Talk soon.')}</p>
+      <p class="v2-subscribe-note">${tr('Szanujemy Twoją <a href="/polityka-prywatnosci/">prywatność</a>. Możesz wypisać się w każdej chwili.', 'We respect your <a href="/polityka-prywatnosci/">privacy</a>. Unsubscribe any time.')}</p>
+      </div>
+    </div>
+  </section>`;
+}
+
 // Client edit 12.11.2026: Szkoła Klarowności, Wydarzenia and Blog are hidden; v2School() and v2EventsAndBlog() stay for a possible return.
 function homeSectionsV2() {
   // 19.11.2026: the Sklep block is off the home page (the shop stays in the header menu and at /sklep/). v2Shop() is kept so the block can return.
-  return v2About() + v2Sessions() + v2Yoga() + v2Workshops() + v2Upcoming() + v2Reviews();
+  return v2About() + v2Sessions() + v2Yoga() + v2Workshops() + v2Upcoming() + v2Reviews() + v2Subscribe();
 }
 
 function contactV2() {
@@ -1526,6 +1549,7 @@ void main(){
     '.v2-yoga .v2-session-intro > h2', '.v2-yoga .v2-session-intro > p', '.v2-yoga .v2-session-intro > .button', '.v2-yoga .v2-session-gallery', '.v2-yoga .v2-services > details',
     '.v2-workshops .v2-session-intro > h2', '.v2-workshops .v2-session-intro > p', '.v2-workshops .v2-session-intro > .button', '.v2-workshops .v2-session-gallery', '.v2-workshops .v2-services > details',
     '.v2-upcoming .v2-section-top', '.v2-upcoming .v2-event-card',
+    '.v2-subscribe-inner > h2', '.v2-subscribe-lead', '.v2-subscribe-form', '.v2-subscribe-note',
     '.v2-contact .button',
     // 24.11.2026: /warsztaty/ — the programme list rows (staggered) and each programme band come in like the home blocks do
     '.version-two .program-jumps a', '.version-two .program-section'
@@ -1632,6 +1656,27 @@ void main(){
   scan();
 })();
 
+// Newsletter botanical ornaments: fade opacity from 0 when #newsletter enters the viewport.
+(function subscribeArtReveal() {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(list => {
+    list.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('is-in');
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  const seen = new WeakSet();
+  const scan = () => document.querySelectorAll('.v2-subscribe').forEach(el => {
+    if (seen.has(el)) return;
+    seen.add(el);
+    el.classList.add('is-armed');
+    io.observe(el);
+  });
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  scan();
+})();
+
 // 21.11.2026: pause the Studio Jogi gradient while the band is off screen (it repaints a large area every frame while it turns).
 (function jogiGradientPause() {
   if (!('IntersectionObserver' in window)) return;
@@ -1727,6 +1772,40 @@ document.addEventListener('click', e => {
     go(stage, dx < 0 ? cur + 1 : cur - 1);
   }, { passive: true });
 })();
+
+document.addEventListener('submit', e => {
+  const form = e.target.closest('#subscribe-form');
+  if (!form) return;
+  e.preventDefault();
+  const input = form.querySelector('#subscribe-email');
+  const err = form.querySelector('#subscribe-error');
+  const status = document.getElementById('subscribe-status');
+  const valid = !!(input && input.value.trim() && input.validity.valid);
+  if (!valid) {
+    input?.setAttribute('aria-invalid', 'true');
+    if (err) {
+      err.textContent = tr('Wpisz poprawny adres e-mail.', 'Please enter a valid email address.');
+      err.hidden = false;
+    }
+    input?.focus();
+    return;
+  }
+  input.setAttribute('aria-invalid', 'false');
+  if (err) err.hidden = true;
+  form.hidden = true;
+  if (status) status.hidden = false;
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'subscribe-email') return;
+  const val = e.target.value.trim();
+  const btn = e.target.closest('#subscribe-form')?.querySelector('.v2-subscribe-btn');
+  if (btn) btn.disabled = !val;
+  if (e.target.getAttribute('aria-invalid') === 'true' && val && e.target.validity.valid) {
+    e.target.setAttribute('aria-invalid', 'false');
+    const err = document.getElementById('subscribe-error');
+    if (err) err.hidden = true;
+  }
+});
 
 // Calendar20-style Date & Time overlaid pop-up picker for #booking-form
 (function datetimePickerModule() {
